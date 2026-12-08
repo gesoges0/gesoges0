@@ -23,8 +23,13 @@
     </div>
     <div id="history-view" hidden>
     <div class="segmented" role="tablist" aria-label="表示方法">
+      <button type="button" class="seg" data-mode="list" role="tab">リスト</button>
       <button type="button" class="seg" data-mode="calendar" role="tab">カレンダー</button>
       <button type="button" class="seg" data-mode="graph" role="tab">グラフ</button>
+    </div>
+    <div id="history-list-view" hidden>
+      <p class="list-caption"><span id="history-count"></span></p>
+      <ul id="history" class="history-list"></ul>
     </div>
     <div id="calendar-view" hidden>
       <div class="card calendar">
