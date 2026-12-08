@@ -1,0 +1,39 @@
+# 筋トレの記録（docs/）
+
+筋トレの記録アプリ kintore-memo の履歴の「カレンダー」と「グラフ」を、GitHub Pages（https://gesoges0.github.io/gesoges0/）で誰でも見られるようにしたページです。描き方は kintore-memo と同じです。記録の入力・ログイン・画像の共有はなく、見るだけです。
+
+## 画面
+
+上の「カレンダー」「グラフ」で切り替えます。選んだほうはブラウザに覚えます。
+
+- カレンダー: 日ごとの部位（記録した順に最大 3 つ。有酸素をした日は最後に「有酸素」）。‹ › で月を移る
+- 月のまとめ: カレンダーの下に、表示中の月のトレーニング日数（筋トレ時間）・セット数・合計回数・総ボリューム・kg/rep と、種目ごとのセット数・合計回数・総重量・やった日数・最大重量・kg/rep を総重量の多い順に並べる。kg/rep の分母には重量を入れたセットの回数だけを数える
+- グラフ: 期間の要約、総ボリューム・筋トレ時間の縦棒、毎日のセット数、毎日の筋トレ時間、部位ごとの毎日の積み上げ、部位ごとのセット数・総ボリューム・その推移、種目の推移、有酸素
+
+## データの流れ
+
+1. 毎日 7:00 JST に kintore-memo の Cloud Run Job が、公開用の集計 `kintore.json` を GCS のバケットに書き出す
+2. 毎日 8:00 JST に `.github/workflows/kintore-fetch.yml` がそれを取得し、`docs/data/kintore.json` としてコミットする
+   - GCP への認証は Workload Identity 連携（鍵なし）。GCP 側の条件はこの workflow のパスと main ブランチに固定している
+   - 中身が `generatedAt` 以外変わっていなければコミットしない
+3. GitHub Pages（main ブランチの `/docs`）が `index.html` と `data/kintore.json` を配信し、`graphs.js` がブラウザで描く
+
+`docs/data/kintore.json` が読めないときは「まだデータがありません」と出ます。
+
+## 公開しないもの
+
+`kintore.json` に入るのは、日付・種目名・部位・セットの重量と回数・筋トレ時間（秒）・有酸素の時間/距離/カロリーだけです。体重（自重の種目は重量を `null` にするので、総ボリューム・最大重量・kg/rep には数えない）、メモ、開始・終了の時刻、アカウント情報、写真・メーカー・Spotify の記録は入りません。
+
+## 設定
+
+リポジトリの Variables に `GCP_WORKLOAD_IDENTITY_PROVIDER` と `KINTORE_PAGES_BUCKET`（`gs://` なし）を登録し、Settings → Pages を「Deploy from a branch」・`main`・`/docs` にします。
+
+## 手元で見る・テスト
+
+```sh
+python3 -m http.server 8000 -d docs
+for f in docs/*.js; do node --check "$f"; done
+node --test tests/*.test.js
+```
+
+`tests/fixture.json` は作り物のデータです。CI（`.github/workflows/kintore-ci.yml`）でも pull request と main への push で同じテストを動かします。

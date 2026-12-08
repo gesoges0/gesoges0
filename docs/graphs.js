@@ -1,9 +1,10 @@
-// kintore-memo の「グラフ」画面を、data/kintore.json（公開用の集計）から描く。
-// 描き方は kintore-memo の public/app.js のグラフをそのまま移したもの。違うのはデータの読み方だけ
+// kintore-memo の履歴の「カレンダー」（と月のまとめ）・「グラフ」を、data/kintore.json（公開用の集計）から描く。
+// 描き方は kintore-memo の public/app.js をそのまま移したもの。違うのはデータの読み方と、記録画面へ移らないことだけ
 (function () {
   'use strict';
 
   var OTHER_CATEGORY = 'その他';
+  var CARDIO_PART = '有酸素'; // kintore.json は有酸素の部位名を持たないので、kintore-memo の既定の名前で出す
   var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
   var CARDIO_FIELDS = [['seconds', '時間', '分', '1'], ['km', '距離', 'km', '0.01'], ['kcal', 'カロリー', 'kcal', '1']];
   var PREF_PREFIX = 'kintore-pages:';
@@ -141,13 +142,65 @@
     return list;
   }
 
+  // その日の部位名（重複なし、記録した順）。有酸素をした日は最後に「有酸素」
+  function dayParts(state, date) {
+    var day = state.workouts[date];
+    var names = [];
+    day.exercises.forEach(function (r) {
+      if (names.indexOf(r.part) < 0) names.push(r.part);
+    });
+    if (day.cardio.length) names.push(CARDIO_PART);
+    return names;
+  }
+
+  // 月のまとめ。{ month, days, sets, reps, volume, weightedReps, ms, exercises: [{ name, part, days, sets, reps, volume, weightedReps, maxWeight }] }
+  // exercises は総重量の多い順。weightedReps は重量を入れたセットの回数で、kg/rep（volume / weightedReps）の分母。有酸素は入れない
+  function monthSummary(state, month) {
+    var dates = Object.keys(state.workouts).filter(function (d) { return d.slice(0, 7) === month; }).sort();
+    var byName = Object.create(null);
+    var list = [];
+    var sum = { month: month, days: dates.length, sets: 0, reps: 0, volume: 0, weightedReps: 0, ms: 0, exercises: list };
+    dates.forEach(function (date) {
+      var day = state.workouts[date];
+      var seen = Object.create(null);
+      sum.ms += day.workoutMs;
+      day.exercises.forEach(function (rec) {
+        var e = byName[rec.exercise];
+        if (!e) {
+          e = byName[rec.exercise] = { name: rec.exercise, part: rec.part, days: 0, sets: 0, reps: 0, volume: 0, weightedReps: 0, maxWeight: null };
+          list.push(e);
+        }
+        if (!seen[rec.exercise]) { seen[rec.exercise] = true; e.days++; }
+        var v = calcVolume(rec);
+        e.sets += rec.sets.length;
+        e.volume += v;
+        sum.sets += rec.sets.length;
+        sum.volume += v;
+        rec.sets.forEach(function (s) {
+          var reps = s.reps || 0;
+          e.reps += reps;
+          sum.reps += reps;
+          if (s.weight !== null) {
+            e.weightedReps += reps;
+            sum.weightedReps += reps;
+            if (e.maxWeight === null || s.weight > e.maxWeight) e.maxWeight = s.weight;
+          }
+        });
+      });
+    });
+    list.sort(function (a, b) { return b.volume - a.volume || b.sets - a.sets; });
+    return sum;
+  }
+
   var api = {
     adapt: adapt,
     calcVolume: calcVolume,
     graphRangeFor: graphRangeFor,
     periodDates: periodDates,
     periodSummary: periodSummary,
-    partTotals: partTotals
+    partTotals: partTotals,
+    dayParts: dayParts,
+    monthSummary: monthSummary
   };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
@@ -191,6 +244,9 @@
   var volumeUnit = pref('volume-unit', 'week');
   var cardioMetric = pref('cardio-metric', 'km');
   var cardioEx = pref('cardio-ex', '');
+  var historyMode = pref('history-mode', 'graph') === 'calendar' ? 'calendar' : 'graph';
+  var calMonth = todayStr().slice(0, 7); // 'YYYY-MM'
+  var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
 
   function svgEl(tag, attrs) {
     var e = document.createElementNS(SVG_NS, tag);
@@ -973,6 +1029,114 @@
     renderTable($('table-cardio'), ['日付', field[1]], points.map(function (pt) { return [formatDate(pt.date), pt.valueText]; }));
   }
 
+  // ---------- カレンダーと月のまとめ ----------
+  function shiftCalMonth(diff) {
+    var m = calMonth.split('-').map(Number);
+    var d = new Date(m[0], m[1] - 1 + diff, 1);
+    calMonth = d.getFullYear() + '-' + pad(d.getMonth() + 1);
+    renderCalendar();
+  }
+
+  function calendarDay(date, weekday) {
+    var day = state.workouts[date];
+    var cls = 'cal-day' + (day ? ' has' : '') + (date === todayStr() ? ' today' : '') +
+      (weekday === 0 ? ' sun' : weekday === 6 ? ' sat' : '');
+    var cell = el('div', cls);
+    cell.appendChild(el('span', 'cal-num', String(Number(date.slice(8)))));
+    if (day) {
+      var parts = dayParts(state, date);
+      parts.slice(0, 3).forEach(function (name) {
+        cell.appendChild(el('span', 'cal-mark', name));
+      });
+      cell.title = formatDate(date) + ' ' + parts.join('、');
+    }
+    return cell;
+  }
+
+  function renderCalendar() {
+    var y = Number(calMonth.slice(0, 4));
+    var m = Number(calMonth.slice(5, 7));
+    var firstWeekday = new Date(y, m - 1, 1).getDay();
+    var days = new Date(y, m, 0).getDate();
+    var box = $('cal-days');
+    $('cal-title').textContent = y + '年' + m + '月';
+    box.replaceChildren();
+    for (var i = 0; i < firstWeekday; i++) box.appendChild(el('span', 'cal-empty'));
+    var count = 0;
+    for (var d = 1; d <= days; d++) {
+      var date = calMonth + '-' + pad(d);
+      if (state.workouts[date]) count++;
+      box.appendChild(calendarDay(date, (firstWeekday + d - 1) % 7));
+    }
+    $('cal-summary').textContent = count ? count + '日トレーニング' : '記録なし';
+    renderMonthSummary(calMonth);
+  }
+
+  function monthLabel(month) {
+    var y = Number(month.slice(0, 4));
+    var m = Number(month.slice(5, 7));
+    return (y === new Date().getFullYear() ? '' : y + '年') + m + '月';
+  }
+
+  // 1 回あたりの平均重量。重量を入れた回数がなければ出さない
+  function kgPerRep(x) {
+    return x.weightedReps ? fmtNum(x.volume / x.weightedReps) + ' kg/rep' : '';
+  }
+
+  function exerciseStats(e) {
+    return [e.sets + 'セット', e.reps ? fmtNum(e.reps) + '回' : '', e.volume ? fmtNum(e.volume) + ' kg' : ''].filter(Boolean).join(' ・ ');
+  }
+
+  function exerciseSub(e) {
+    return [e.days + '日', e.maxWeight !== null ? '最大 ' + fmtNum(e.maxWeight) + ' kg' : '', kgPerRep(e)].filter(Boolean).join(' ・ ');
+  }
+
+  function monthTotalText(sum) {
+    return [sum.days + '日' + (sum.ms ? '（' + spanText(sum.ms) + '）' : ''), fmtNum(sum.sets) + 'セット', fmtNum(sum.reps) + '回', '総ボリューム ' + fmtNum(sum.volume) + ' kg', kgPerRep(sum)].filter(Boolean).join(' ・ ');
+  }
+
+  function renderMonthSummary(month) {
+    var sum = monthSummary(state, month);
+    var box = $('month-summary');
+    box.replaceChildren();
+    var head = el('div', 'month-head');
+    head.appendChild(el('h3', '', monthLabel(month) + 'のまとめ'));
+    box.appendChild(head);
+    if (!sum.days) {
+      box.appendChild(el('p', 'muted small', 'この月の記録はありません'));
+      return;
+    }
+    box.appendChild(el('p', 'month-total', monthTotalText(sum)));
+    var ul = el('ul', 'month-list');
+    sum.exercises.forEach(function (e) {
+      var li = el('li', 'month-item');
+      var left = el('div', 'month-name');
+      left.appendChild(el('span', 'name', e.name));
+      if (e.part !== OTHER_CATEGORY) left.appendChild(el('span', 'tag', e.part));
+      li.appendChild(left);
+      var right = el('div', 'month-nums');
+      right.appendChild(el('span', 'main', exerciseStats(e)));
+      right.appendChild(el('span', 'sub', exerciseSub(e)));
+      li.appendChild(right);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  // ---------- 表示の切り替え（カレンダー / グラフ） ----------
+  // グラフは SVG の幅を入れ物に合わせるので、見えているときだけ描く
+  function renderHistory() {
+    $('calendar-view').hidden = historyMode !== 'calendar';
+    $('graph-view').hidden = historyMode !== 'graph';
+    segs.forEach(function (b) {
+      var on = b.dataset.mode === historyMode;
+      b.classList.toggle('selected', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    if (historyMode === 'calendar') renderCalendar();
+    else renderGraphs();
+  }
+
   // 「最終更新 12/9（水） 7:00」
   function renderUpdated() {
     var d = state.generatedAt ? new Date(state.generatedAt) : null;
@@ -986,9 +1150,19 @@
   }
 
   function showEmpty() {
-    $('graph-view').hidden = true;
+    $('history-view').hidden = true;
     $('empty-data').hidden = false;
   }
+
+  segs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      historyMode = b.dataset.mode;
+      setPref('history-mode', historyMode);
+      renderHistory();
+    });
+  });
+  $('cal-prev').addEventListener('click', function () { shiftCalMonth(-1); });
+  $('cal-next').addEventListener('click', function () { shiftCalMonth(1); });
 
   $('graph-ex').addEventListener('change', function (e) {
     graphEx = e.target.value;
@@ -1005,7 +1179,7 @@
   window.addEventListener('resize', function () {
     clearTimeout(graphResizeTimer);
     graphResizeTimer = setTimeout(function () {
-      if (state) renderGraphs();
+      if (state && historyMode === 'graph') renderGraphs();
     }, 150);
   });
 
@@ -1018,8 +1192,8 @@
     .then(function (s) {
       state = s;
       renderUpdated();
-      $('graph-view').hidden = false;
-      renderGraphs();
+      $('history-view').hidden = false;
+      renderHistory();
     }, function (err) {
       console.warn('kintore.json を読めませんでした', err);
       showEmpty();

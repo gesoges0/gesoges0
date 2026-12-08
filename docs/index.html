@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#2f3e5c" />
-  <title>筋トレのグラフ</title>
+  <title>筋トレの記録</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="app-bar">
     <div class="view-title">
-      <h1>筋トレのグラフ</h1>
+      <h1>筋トレの記録</h1>
       <span id="updated" class="updated" hidden></span>
     </div>
   </header>
@@ -20,6 +20,25 @@
     <div id="empty-data" class="empty-state" hidden>
       <p>まだデータがありません</p>
       <p class="muted small">毎日 8:00 に更新されます</p>
+    </div>
+    <div id="history-view" hidden>
+    <div class="segmented" role="tablist" aria-label="表示方法">
+      <button type="button" class="seg" data-mode="calendar" role="tab">カレンダー</button>
+      <button type="button" class="seg" data-mode="graph" role="tab">グラフ</button>
+    </div>
+    <div id="calendar-view" hidden>
+      <div class="card calendar">
+        <div class="cal-head">
+          <button id="cal-prev" type="button" class="icon-btn" aria-label="前の月">‹</button>
+          <div class="cal-title"><strong id="cal-title"></strong><span id="cal-summary" class="muted small"></span></div>
+          <button id="cal-next" type="button" class="icon-btn" aria-label="次の月">›</button>
+        </div>
+        <div class="cal-grid cal-weekdays" aria-hidden="true">
+          <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
+        </div>
+        <div id="cal-days" class="cal-grid"></div>
+      </div>
+      <div id="month-summary" class="card month-summary"></div>
     </div>
     <div id="graph-view" class="graph-view" hidden>
       <div id="graph-periods" class="chips graph-periods" role="tablist" aria-label="期間"></div>
@@ -92,6 +111,7 @@
         <div id="chart-cardio" class="chart"></div>
         <details class="chart-table"><summary>表で見る</summary><div id="table-cardio"></div></details>
       </section>
+    </div>
     </div>
   </main>
 
