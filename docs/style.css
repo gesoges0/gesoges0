@@ -1,4 +1,4 @@
-/* kintore-memo の public/style.css から、履歴のカレンダー・月のまとめ・グラフで使うものだけを移したもの */
+/* kintore-memo の public/style.css から、履歴のリスト・カレンダー・月のまとめ・グラフで使うものだけを移したもの */
 :root {
   --brand: #2f3e5c;
   --brand-soft: #dde6f7;
@@ -121,6 +121,57 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); out
   border-color: transparent;
 }
 .chip-btn.selected { background: var(--brand); color: #fff; font-weight: 700; }
+
+/* ---------- 履歴：リスト ---------- */
+.list-caption { margin: 4px 4px 8px; color: var(--muted); font-size: 13px; }
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.06);
+}
+.history-entry { border-top: 1px solid var(--line); }
+.history-entry:first-child { border-top: none; }
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.history-item:active { background: #f0f2f5; }
+.history-item::after { content: "›"; color: #c0c4cc; font-size: 22px; transition: transform 0.15s; }
+.history-item[aria-expanded="true"] { background: var(--brand-soft); }
+.history-item[aria-expanded="true"]::after { transform: rotate(90deg); }
+.history-item .name { flex: 1; min-width: 0; }
+.h-date { display: block; font-weight: 700; }
+.h-detail {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.badge {
+  font-size: 12px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.h-menu { padding: 4px 14px 10px; }
+.h-workout { margin: 4px 0; font-size: 13px; color: var(--muted); }
+.h-records { list-style: none; margin: 0; padding: 0; }
+.h-record { padding: 6px 0; border-top: 1px solid var(--line); }
+.h-record:first-child { border-top: none; }
+.h-record-name .name { font-size: 15px; word-break: break-word; margin-right: 6px; }
+.h-sets { font-size: 14px; color: #4a5160; font-variant-numeric: tabular-nums; word-break: break-word; }
 
 /* ---------- 履歴：グラフ ---------- */
 .graph-periods {

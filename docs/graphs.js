@@ -1,4 +1,4 @@
-// kintore-memo の履歴の「カレンダー」（と月のまとめ）・「グラフ」を、data/kintore.json（公開用の集計）から描く。
+// kintore-memo の履歴の「リスト」・「カレンダー」（と月のまとめ）・「グラフ」を、data/kintore.json（公開用の集計）から描く。
 // 描き方は kintore-memo の public/app.js をそのまま移したもの。違うのはデータの読み方と、記録画面へ移らないことだけ
 (function () {
   'use strict';
@@ -8,6 +8,8 @@
   var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
   var CARDIO_FIELDS = [['seconds', '時間', '分', '1'], ['km', '距離', 'km', '0.01'], ['kcal', 'カロリー', 'kcal', '1']];
   var PREF_PREFIX = 'kintore-pages:';
+  var BODYWEIGHT = '自重';
+  var HISTORY_MODES = ['list', 'calendar', 'graph'];
 
   // ---------- ユーティリティ ----------
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -49,6 +51,18 @@
     var m = Math.floor(total / 60);
     var r = total % 60;
     return m && r ? m + '分' + r + '秒' : m ? m + '分' : r + '秒';
+  }
+
+  // 「60×10」の短い表記。自重の記録は「自重×10」
+  function setShort(rec, s) {
+    return (rec.bodyweight ? BODYWEIGHT : s.weight === null ? '-' : fmtNum(s.weight)) + '×' + (s.reps === null ? '-' : s.reps);
+  }
+
+  // 「30分 ・ 5.2 km ・ 320 kcal」。入れていない項目は省く
+  function cardioText(c) {
+    var parts = CARDIO_FIELDS.filter(function (f) { return c[f[0]] !== null; })
+      .map(function (f) { return f[0] === 'seconds' ? durationText(c.seconds) : fmtNum(c[f[0]]) + ' ' + f[2]; });
+    return parts.length ? parts.join(' ・ ') : '未入力';
   }
 
   // ---------- データ ----------
@@ -192,8 +206,35 @@
     return sum;
   }
 
+  // 履歴のリストの行（新しい日が先）。
+  // { date, label: '2026/12/1（月）', detail: '種目名、種目名', sets: 筋トレのセット数, workout: '1時間2分' | null,
+  //   records: [{ exercise, part, sets: '60×10　70×8' }], cardio: [{ exercise, text: '32分15秒 ・ 4 km' }] }
+  // kintore.json は筋トレと有酸素を別々に持つので、種目は筋トレ、有酸素の順に並ぶ
+  function historyRows(state) {
+    return Object.keys(state.workouts).sort().reverse().map(function (date) {
+      var day = state.workouts[date];
+      var names = day.exercises.concat(day.cardio).map(function (r) { return r.exercise; });
+      return {
+        date: date,
+        label: date.slice(0, 4) + '/' + formatDate(date),
+        detail: names.join('、'),
+        sets: day.exercises.reduce(function (n, r) { return n + r.sets.length; }, 0),
+        workout: day.workoutMs ? spanText(day.workoutMs) : null,
+        records: day.exercises.map(function (r) {
+          return {
+            exercise: r.exercise,
+            part: r.part,
+            sets: r.sets.length ? r.sets.map(function (s) { return setShort(r, s); }).join('　') : 'セットなし'
+          };
+        }),
+        cardio: day.cardio.map(function (c) { return { exercise: c.exercise, text: cardioText(c) }; })
+      };
+    });
+  }
+
   var api = {
     adapt: adapt,
+    historyRows: historyRows,
     calcVolume: calcVolume,
     graphRangeFor: graphRangeFor,
     periodDates: periodDates,
@@ -244,7 +285,9 @@
   var volumeUnit = pref('volume-unit', 'week');
   var cardioMetric = pref('cardio-metric', 'km');
   var cardioEx = pref('cardio-ex', '');
-  var historyMode = pref('history-mode', 'graph') === 'calendar' ? 'calendar' : 'graph';
+  var historyMode = pref('history-mode', 'graph');
+  if (HISTORY_MODES.indexOf(historyMode) < 0) historyMode = 'graph';
+  var openDays = Object.create(null); // リストで中身を開いている日
   var calMonth = todayStr().slice(0, 7); // 'YYYY-MM'
   var segs = Array.prototype.slice.call(document.querySelectorAll('.seg'));
 
@@ -1123,9 +1166,79 @@
     box.appendChild(ul);
   }
 
-  // ---------- 表示の切り替え（カレンダー / グラフ） ----------
+  // ---------- リスト ----------
+  // kintore-memo の renderHistoryList。記録画面へ移る代わりに、その日のメニューをすぐ下に開く
+  function dayMenu(row) {
+    var box = el('div', 'h-menu');
+    box.id = 'h-menu-' + row.date;
+    if (row.workout) box.appendChild(el('p', 'h-workout', '筋トレ時間 ' + row.workout));
+    var ul = el('ul', 'h-records');
+    row.records.forEach(function (r) {
+      var li = el('li', 'h-record');
+      var head = el('div', 'h-record-name');
+      head.appendChild(el('span', 'name', r.exercise));
+      if (r.part !== OTHER_CATEGORY) head.appendChild(el('span', 'tag', r.part));
+      li.appendChild(head);
+      li.appendChild(el('div', 'h-sets', r.sets));
+      ul.appendChild(li);
+    });
+    row.cardio.forEach(function (c) {
+      var li = el('li', 'h-record');
+      var head = el('div', 'h-record-name');
+      head.appendChild(el('span', 'name', c.exercise));
+      head.appendChild(el('span', 'tag', CARDIO_PART));
+      li.appendChild(head);
+      li.appendChild(el('div', 'h-sets', c.text));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    return box;
+  }
+
+  function renderHistoryList() {
+    var list = $('history');
+    var rows = historyRows(state);
+    list.replaceChildren();
+    $('history-count').textContent = rows.length ? rows.length + '日分の記録' : '';
+    rows.forEach(function (row) {
+      var entry = el('li', 'history-entry');
+      var item = el('div', 'history-item');
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.setAttribute('aria-controls', 'h-menu-' + row.date);
+
+      var name = el('div', 'name');
+      name.appendChild(el('span', 'h-date', row.label));
+      var detail = el('span', 'h-detail', row.detail);
+      detail.title = row.detail;
+      name.appendChild(detail);
+      item.appendChild(name);
+      if (row.sets) item.appendChild(el('span', 'badge', row.sets + 'セット'));
+      entry.appendChild(item);
+
+      var menu = dayMenu(row);
+      entry.appendChild(menu);
+      var show = function (on) {
+        item.setAttribute('aria-expanded', String(on));
+        menu.hidden = !on;
+      };
+      show(!!openDays[row.date]);
+      var toggle = function () {
+        openDays[row.date] = !openDays[row.date];
+        show(openDays[row.date]);
+      };
+      item.addEventListener('click', toggle);
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+      list.appendChild(entry);
+    });
+  }
+
+  // ---------- 表示の切り替え（リスト / カレンダー / グラフ） ----------
   // グラフは SVG の幅を入れ物に合わせるので、見えているときだけ描く
   function renderHistory() {
+    $('history-list-view').hidden = historyMode !== 'list';
     $('calendar-view').hidden = historyMode !== 'calendar';
     $('graph-view').hidden = historyMode !== 'graph';
     segs.forEach(function (b) {
@@ -1133,7 +1246,8 @@
       b.classList.toggle('selected', on);
       b.setAttribute('aria-selected', String(on));
     });
-    if (historyMode === 'calendar') renderCalendar();
+    if (historyMode === 'list') renderHistoryList();
+    else if (historyMode === 'calendar') renderCalendar();
     else renderGraphs();
   }
 
