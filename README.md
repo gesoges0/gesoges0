@@ -1,3 +1,3 @@
 ### Hi there 👋
 
-https://gesoges0.github.io/kintore-pages/
+https://gesoges0.github.io/gesoges0/
