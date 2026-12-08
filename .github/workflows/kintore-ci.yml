@@ -18,4 +18,5 @@ jobs:
           persist-credentials: false
       - run: node --version
       - run: for f in docs/*.js; do node --check "$f"; done
+      - run: node scripts/stamp-assets.mjs --check
       - run: node --test tests/*.test.js

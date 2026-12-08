@@ -37,3 +37,7 @@ node --test tests/*.test.js
 ```
 
 `tests/fixture.json` は作り物のデータです。CI（`.github/workflows/kintore-ci.yml`）でも pull request と main への push で同じテストを動かします。
+
+## キャッシュ
+
+GitHub Pages は `max-age=600` で配信するので、`index.html` は `style.css` と `graphs.js` を中身のハッシュ付き（`?v=`）で読む。`docs/style.css` か `docs/graphs.js` を変えたら `node scripts/stamp-assets.mjs` を実行する（CI が `--check` でずれを見つける）。
