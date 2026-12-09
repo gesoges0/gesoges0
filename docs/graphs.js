@@ -7,7 +7,8 @@
   var CARDIO_PART = '有酸素'; // kintore.json は有酸素の部位名を持たないので、kintore-memo の既定の名前で出す
   var WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
   var CARDIO_FIELDS = [['seconds', '時間', '分', '1'], ['km', '距離', 'km', '0.01'], ['kcal', 'カロリー', 'kcal', '1']];
-  var PREF_PREFIX = 'kintore-pages:';
+  // 既定の表示を変えたら v を上げる（前に選んだ設定を一度捨て、新しい既定で開かせる）
+  var PREF_PREFIX = 'kintore-pages:v2:';
   var BODYWEIGHT = '自重';
   var HISTORY_MODES = ['list', 'calendar', 'graph'];
 
@@ -261,7 +262,10 @@
 
   // 端末ごとの表示設定。覚えられなくても動く
   function pref(key, fallback) {
-    try { return localStorage.getItem(PREF_PREFIX + key) || fallback; } catch (_) { return fallback; }
+    try {
+      var v = localStorage.getItem(PREF_PREFIX + key);
+      return v === null ? fallback : v; // 空文字（部位を外した等）も選んだ値として残す
+    } catch (_) { return fallback; }
   }
 
   function setPref(key, value) {
@@ -275,14 +279,14 @@
   var PART_OTHER_COLOR = '#9aa0ab';
   var CHART = { series: '#2a78d6', series2: '#eb6834', seriesHover: '#5b9be3', grid: '#e8eaee', axis: '#8a909c', ring: '#ffffff' };
   var SVG_NS = 'http://www.w3.org/2000/svg';
-  var graphPeriod = pref('graph-period', '13');
+  var graphPeriod = pref('graph-period', '4');
   var graphMetric = pref('graph-metric', 'max');
   var graphEx = pref('graph-ex', '');
   var dailyTotal = pref('daily-sets-total', '1') === '1';
-  var dailyPart = pref('daily-sets-part', '');
-  var stackMetric = pref('stack-metric', 'sets');
+  var dailyPart = pref('daily-sets-part', '胸');
+  var stackMetric = pref('stack-metric', 'volume');
   var weekMetric = pref('week-metric', 'volume');
-  var volumeUnit = pref('volume-unit', 'week');
+  var volumeUnit = pref('volume-unit', 'day');
   var cardioMetric = pref('cardio-metric', 'km');
   var cardioEx = pref('cardio-ex', '');
   var historyMode = pref('history-mode', 'graph');
