@@ -14,18 +14,18 @@ rect { stroke: rgba(27, 31, 36, 0.06); stroke-width: 1px; }
 </style>
 <text class="title" x="0" y="15">筋トレの草</text>
 <text class="total" x="720" y="15" text-anchor="end">過去1年で 11 日</text>
-<text x="34" y="39">12月</text>
-<text x="86" y="39">1月</text>
-<text x="138" y="39">2月</text>
-<text x="190" y="39">3月</text>
-<text x="255" y="39">4月</text>
-<text x="307" y="39">5月</text>
-<text x="372" y="39">6月</text>
-<text x="424" y="39">7月</text>
-<text x="476" y="39">8月</text>
-<text x="541" y="39">9月</text>
-<text x="593" y="39">10月</text>
-<text x="645" y="39">11月</text>
+<text x="34" y="39">Dec</text>
+<text x="86" y="39">Jan</text>
+<text x="138" y="39">Feb</text>
+<text x="190" y="39">Mar</text>
+<text x="255" y="39">Apr</text>
+<text x="307" y="39">May</text>
+<text x="372" y="39">Jun</text>
+<text x="424" y="39">Jul</text>
+<text x="476" y="39">Aug</text>
+<text x="541" y="39">Sep</text>
+<text x="593" y="39">Oct</text>
+<text x="645" y="39">Nov</text>
 <text x="0" y="69">月</text>
 <text x="0" y="95">水</text>
 <text x="0" y="121">金</text>
