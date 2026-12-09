@@ -13,7 +13,7 @@
 ## データの流れ
 
 1. 毎日 7:00 JST に kintore-memo の Cloud Run Job が、公開用の集計 `kintore.json` を GCS のバケットに書き出す
-2. 毎日 8:07 JST（予備 9:37 JST）に `.github/workflows/kintore-fetch.yml` がそれを取得し、`docs/data/kintore.json` としてコミットする
+2. 毎日 8:06 JST に `.github/workflows/kintore-fetch.yml` がそれを取得し、`docs/data/kintore.json` としてコミットする
    - GCP への認証は Workload Identity 連携（鍵なし）。GCP 側の条件はこの workflow のパスと main ブランチに固定している
    - 中身が `generatedAt` 以外変わっていなければコミットしない
 3. GitHub Pages（main ブランチの `/docs`）が `index.html` と `data/kintore.json` を配信し、`graphs.js` がブラウザで描く
