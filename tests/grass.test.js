@@ -81,10 +81,11 @@ test('SVG は同じ入力で同じ文字列になり、スクリプトや外部�
 test('月の見出しは日曜がその月に入った最初の列に出し、列が 3 つに満たない両端の月は出さない', async () => {
   const { grassCells, renderGrassSvg } = await load;
   const svg = renderGrassSvg(grassCells([], END), { endDate: END });
-  const months = [...svg.matchAll(/>(\d+)月</g)].map((m) => Number(m[1]));
+  const monthsOf = (x) => [...x.matchAll(/>(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)</g)].map((m) => m[1]);
+  const months = monthsOf(svg);
   // 最初の列（2025-12-07）の 12 月は 4 列あるので出る。最後の列（2026-12-06）の 12 月は 1 列なので出さない（GitHub も同じ）
-  assert.deepEqual(months, [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  assert.deepEqual(months, ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
   const svg2 = renderGrassSvg(grassCells([], '2026-12-26'), { endDate: '2026-12-26' });
   // 最初の列は 2025-12-28。次の 1 月（2026-01-04）まで 1 列しかないので 12 月は出さない
-  assert.deepEqual([...svg2.matchAll(/>(\d+)月</g)].map((m) => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual(monthsOf(svg2), ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
 });

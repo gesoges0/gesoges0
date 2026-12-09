@@ -95,6 +95,9 @@ function cellTitle({ date, sets, cardio }) {
   return `${date}: ${cardio ? '有酸素' : '記録なし'}`;
 }
 
+// GitHub の草と同じ英語 3 文字の月名
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 function monthLabels(weeks) {
   const starts = [];
   weeks.forEach((week, w) => {
@@ -114,7 +117,7 @@ export function renderGrassSvg(weeks, { endDate }) {
     `<text class="total" x="${WIDTH}" y="15" text-anchor="end">過去1年で ${total} 日</text>`
   ];
   for (const { w, month } of monthLabels(weeks)) {
-    out.push(`<text x="${LEFT + w * STEP}" y="${GRID_TOP - 7}">${month}月</text>`);
+    out.push(`<text x="${LEFT + w * STEP}" y="${GRID_TOP - 7}">${MONTH_NAMES[month - 1]}</text>`);
   }
   for (const [row, label] of [[1, '月'], [3, '水'], [5, '金']]) {
     out.push(`<text x="0" y="${GRID_TOP + row * STEP + 10}">${label}</text>`);
