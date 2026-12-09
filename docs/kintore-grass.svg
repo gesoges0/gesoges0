@@ -4,11 +4,12 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 .title { font-size: 14px; font-weight: 600; }
 .total { font-size: 14px; }
 rect { stroke: rgba(27, 31, 36, 0.06); stroke-width: 1px; }
-.l0 { fill: #ebedf0; } .l1 { fill: #9be9a8; } .l2 { fill: #40c463; } .l3 { fill: #30a14e; } .l4 { fill: #216e39; }
+/* GitHub の草（緑）と見分けるため、ページのグラフと同じ青の段階にする（dataviz の validate_palette.js --ordinal で検証済み） */
+.l0 { fill: #ebedf0; } .l1 { fill: #86b6ef; } .l2 { fill: #5598e7; } .l3 { fill: #256abf; } .l4 { fill: #104281; }
 @media (prefers-color-scheme: dark) {
   text { fill: #8b949e; }
   rect { stroke: rgba(255, 255, 255, 0.05); }
-  .l0 { fill: #161b22; } .l1 { fill: #0e4429; } .l2 { fill: #006d32; } .l3 { fill: #26a641; } .l4 { fill: #39d353; }
+  .l0 { fill: #161b22; } .l1 { fill: #184f95; } .l2 { fill: #2a78d6; } .l3 { fill: #5598e7; } .l4 { fill: #9ec5f4; }
 }
 </style>
 <text class="title" x="0" y="15">筋トレの草</text>
