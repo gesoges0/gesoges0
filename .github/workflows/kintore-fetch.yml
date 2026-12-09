@@ -2,7 +2,9 @@ name: kintore.json を取得
 
 on:
   schedule:
-    - cron: "0 23 * * *" # 毎日 8:00 JST（kintore-memo の書き出しは 7:00 JST）
+    # 毎時 0 分は GitHub のスケジュール実行が混み、捨てられることがあるのでずらす。取りこぼしに備えて予備も動かす（何度動いても結果は同じ）
+    - cron: "7 23 * * *" # 毎日 8:07 JST（kintore-memo の書き出しは 7:00 JST）
+    - cron: "37 0 * * *" # 予備: 毎日 9:37 JST
   workflow_dispatch:
 
 permissions: {}
