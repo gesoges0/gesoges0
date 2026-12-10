@@ -7,8 +7,9 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 .grid { stroke: #e8eaee; stroke-width: 1px; }
 .ring { stroke: #ffffff; }
 .s { fill: #2a78d6; } .sl { stroke: #2a78d6; }
-.p0 { fill: #2a78d6; } .p1 { fill: #aa691b; } .p2 { fill: #971c49; } .p3 { fill: #eda100; }
-.p4 { fill: #e87ba4; } .p5 { fill: #008300; } .p6 { fill: #6250d6; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
+/* 部位の色。docs/graphs.js の PART_COLORS と同じ。3・4 番目（三頭・二頭）はわざと控えめ */
+.p0 { fill: #2a78d6; } .p1 { fill: #b93a13; } .p2 { fill: #d6cfa2; } .p3 { fill: #4d7054; }
+.p4 { fill: #890294; } .p5 { fill: #5ebc36; } .p6 { fill: #fe7bb5; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
 </style>
 <text class="title" x="0" y="15">毎日のセット数（過去1年）</text>
 <text class="sub" x="0" y="33">2025/12/11〜2026/12/10 ・ トレーニングした日のセット数の合計</text>
