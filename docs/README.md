@@ -24,6 +24,8 @@
 
 プロフィールの README に貼る `docs/kintore-grass.svg` は、GitHub の草と同じ形（日曜はじまりの 53 週）で筋トレした日を塗った画像です。`scripts/kintore-grass.mjs` が `docs/data/kintore.json` から作り、色の濃さはその日のセット数を過去 1 年の四分位で 4 段階に分けたもの（有酸素だけの日はいちばん薄い色）。`kintore-fetch.yml` が毎日作り直してコミットします。手元では `node scripts/kintore-grass.mjs [--end YYYY-MM-DD]`（省略時は日本時間の今日）で作れます。
 
+README にはほかに、ページの「グラフ」と同じ 4 つ（毎日のセット数の合計・部位ごとの毎日の積み上げ（総ボリューム）・部位ごとのセット数・部位ごとの総ボリューム）を貼っています。`scripts/kintore-charts.mjs` が `docs/kintore-daily-sets.svg`・`docs/kintore-part-stack.svg`・`docs/kintore-part-sets.svg`・`docs/kintore-part-volume.svg` を作ります。期間はページの既定と同じ「1か月」（月曜はじまりの 4 週）で、草と同じく毎日作り直します。手元では `node scripts/kintore-charts.mjs [--end YYYY-MM-DD]` です。
+
 ## 公開しないもの
 
 `kintore.json` に入るのは、日付・種目名・部位・セットの重量と回数・筋トレ時間（秒）・有酸素の時間/距離/カロリーだけです。体重（自重の種目は重量を `null` にするので、総ボリューム・最大重量・kg/rep には数えない）、メモ、開始・終了の時刻、アカウント情報、写真・メーカー・Spotify の記録は入りません。

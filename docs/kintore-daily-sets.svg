@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-label="毎日のセット数（11/16〜12/13）の折れ線グラフ">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 12px; fill: #57606a; }
+.title { font-size: 14px; font-weight: 600; }
+.period { font-size: 13px; }
+.value { font-size: 13px; font-weight: 700; fill: #1f2328; }
+.halo { stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.grid { stroke: #e8eaee; stroke-width: 1px; }
+.ring { stroke: #ffffff; }
+.s { fill: #2a78d6; } .sl { stroke: #2a78d6; }
+.p0 { fill: #2a78d6; } .p1 { fill: #eb6834; } .p2 { fill: #1baf7a; } .p3 { fill: #eda100; }
+.p4 { fill: #e87ba4; } .p5 { fill: #008300; } .p6 { fill: #6250d6; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #8b949e; }
+  .value { fill: #e6edf3; }
+  .halo, .ring { stroke: #0d1117; }
+  .grid { stroke: #21262d; }
+  .s { fill: #3987e5; } .sl { stroke: #3987e5; }
+  .p0 { fill: #3987e5; } .p1 { fill: #d95926; } .p2 { fill: #199e70; } .p3 { fill: #c98500; }
+  .p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
+}
+</style>
+<text class="title" x="0" y="15">毎日のセット数</text>
+<text class="period" x="720" y="15" text-anchor="end">11/16〜12/13</text>
+<line class="grid" x1="44" x2="704" y1="196" y2="196"/>
+<text x="38" y="200" text-anchor="end">0</text>
+<line class="grid" x1="44" x2="704" y1="158" y2="158"/>
+<text x="38" y="162" text-anchor="end">20</text>
+<line class="grid" x1="44" x2="704" y1="120" y2="120"/>
+<text x="38" y="124" text-anchor="end">40</text>
+<line class="grid" x1="44" x2="704" y1="82" y2="82"/>
+<text x="38" y="86" text-anchor="end">60</text>
+<line class="grid" x1="44" x2="704" y1="44" y2="44"/>
+<text x="38" y="48" text-anchor="end">80</text>
+<text x="44" y="214" text-anchor="start">11/16</text>
+<text x="361.8" y="214" text-anchor="middle">11/29</text>
+<text x="704" y="214" text-anchor="end">12/13</text>
+<polyline class="sl" points="44,186.5 68.4,165.6 92.9,156.1 141.8,178.9 166.2,154.2 190.7,114.3 215.1,159.9 239.6,182.7 264,190.3 288.4,137.1 312.9,142.8 337.3,133.3 386.2,133.3 410.7,139 435.1,167.5 459.6,123.8 484,148.5 508.4,76.3 581.8,82 606.2,112.4 630.7,184.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="s ring" cx="44" cy="186.5" r="4" stroke-width="2"><title>11/16: 5セット</title></circle>
+<circle class="s ring" cx="68.4" cy="165.6" r="4" stroke-width="2"><title>11/17: 16セット</title></circle>
+<circle class="s ring" cx="92.9" cy="156.1" r="4" stroke-width="2"><title>11/18: 21セット</title></circle>
+<circle class="s ring" cx="141.8" cy="178.9" r="4" stroke-width="2"><title>11/20: 9セット</title></circle>
+<circle class="s ring" cx="166.2" cy="154.2" r="4" stroke-width="2"><title>11/21: 22セット</title></circle>
+<circle class="s ring" cx="190.7" cy="114.3" r="4" stroke-width="2"><title>11/22: 43セット</title></circle>
+<circle class="s ring" cx="215.1" cy="159.9" r="4" stroke-width="2"><title>11/23: 19セット</title></circle>
+<circle class="s ring" cx="239.6" cy="182.7" r="4" stroke-width="2"><title>11/24: 7セット</title></circle>
+<circle class="s ring" cx="264" cy="190.3" r="4" stroke-width="2"><title>11/25: 3セット</title></circle>
+<circle class="s ring" cx="288.4" cy="137.1" r="4" stroke-width="2"><title>11/26: 31セット</title></circle>
+<circle class="s ring" cx="312.9" cy="142.8" r="4" stroke-width="2"><title>11/27: 28セット</title></circle>
+<circle class="s ring" cx="337.3" cy="133.3" r="4" stroke-width="2"><title>11/28: 33セット</title></circle>
+<circle class="s ring" cx="386.2" cy="133.3" r="4" stroke-width="2"><title>11/30: 33セット</title></circle>
+<circle class="s ring" cx="410.7" cy="139" r="4" stroke-width="2"><title>12/1: 30セット</title></circle>
+<circle class="s ring" cx="435.1" cy="167.5" r="4" stroke-width="2"><title>12/2: 15セット</title></circle>
+<circle class="s ring" cx="459.6" cy="123.8" r="4" stroke-width="2"><title>12/3: 38セット</title></circle>
+<circle class="s ring" cx="484" cy="148.5" r="4" stroke-width="2"><title>12/4: 25セット</title></circle>
+<circle class="s ring" cx="508.4" cy="76.3" r="4" stroke-width="2"><title>12/5: 63セット</title></circle>
+<circle class="s ring" cx="581.8" cy="82" r="4" stroke-width="2"><title>12/8: 60セット</title></circle>
+<circle class="s ring" cx="606.2" cy="112.4" r="4" stroke-width="2"><title>12/9: 44セット</title></circle>
+<circle class="s ring" cx="630.7" cy="184.6" r="4" stroke-width="2"><title>12/10: 6セット</title></circle>
+<text class="value halo" x="638.7" y="174.6" text-anchor="start">6セット</text>
+</svg>

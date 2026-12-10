@@ -139,7 +139,7 @@ export function renderGrassSvg(weeks, { endDate }) {
   return out.join('\n') + '\n';
 }
 
-function tokyoToday() {
+export function tokyoToday() {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' })
       .formatToParts(new Date())
@@ -148,7 +148,7 @@ function tokyoToday() {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-function parseEnd(argv) {
+export function parseEnd(argv) {
   const i = argv.indexOf('--end');
   if (i === -1) return tokyoToday();
   const end = argv[i + 1];
