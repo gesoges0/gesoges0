@@ -86,7 +86,7 @@ rect { stroke: rgba(27, 31, 36, 0.06); stroke-width: 1px; }
 @media (prefers-color-scheme: dark) {
   text { fill: #8b949e; }
   rect { stroke: rgba(255, 255, 255, 0.05); }
-  .l0 { fill: #161b22; } .l1 { fill: #8a2323; } .l2 { fill: #bd2f2f; } .l3 { fill: #e84545; } .l4 { fill: #ff7070; }
+  .l0 { fill: #161b22; } .l1 { fill: #8a2323; } .l2 { fill: #c43a39; } .l3 { fill: #e8716f; } .l4 { fill: #f6b6b4; }
 }
 `;
 
