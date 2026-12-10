@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="184" viewBox="0 0 354 184" role="img" aria-label="部位ごとのセット数（11/16〜12/13）の横棒グラフ">
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 12px; fill: #57606a; }
+.title { font-size: 14px; font-weight: 600; }
+.period { font-size: 13px; }
+.value { font-size: 13px; font-weight: 700; fill: #1f2328; }
+.halo { stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.grid { stroke: #e8eaee; stroke-width: 1px; }
+.ring { stroke: #ffffff; }
+.s { fill: #2a78d6; } .sl { stroke: #2a78d6; }
+.p0 { fill: #2a78d6; } .p1 { fill: #eb6834; } .p2 { fill: #1baf7a; } .p3 { fill: #eda100; }
+.p4 { fill: #e87ba4; } .p5 { fill: #008300; } .p6 { fill: #6250d6; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #8b949e; }
+  .value { fill: #e6edf3; }
+  .halo, .ring { stroke: #0d1117; }
+  .grid { stroke: #21262d; }
+  .s { fill: #3987e5; } .sl { stroke: #3987e5; }
+  .p0 { fill: #3987e5; } .p1 { fill: #d95926; } .p2 { fill: #199e70; } .p3 { fill: #c98500; }
+  .p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
+}
+</style>
+<text class="title" x="0" y="15">部位ごとのセット数</text>
+<text class="period" x="334" y="15" text-anchor="end">11/16〜12/13</text>
+<text x="0" y="48">肩</text>
+<path class="s" d="M56,38H258Q262,38 262,42V48Q262,52 258,52H56Z"><title>肩: 166セット</title></path>
+<text class="value" x="334" y="49" text-anchor="end">166セット</text>
+<text x="0" y="72">胸</text>
+<path class="s" d="M56,62H255.5Q259.5,62 259.5,66V72Q259.5,76 255.5,76H56Z"><title>胸: 164セット</title></path>
+<text class="value" x="334" y="73" text-anchor="end">164セット</text>
+<text x="0" y="96">背中</text>
+<path class="s" d="M56,86H183.5Q187.5,86 187.5,90V96Q187.5,100 183.5,100H56Z"><title>背中: 106セット</title></path>
+<text class="value" x="334" y="97" text-anchor="end">106セット</text>
+<text x="0" y="120">腹</text>
+<path class="s" d="M56,110H125.2Q129.2,110 129.2,114V120Q129.2,124 125.2,124H56Z"><title>腹: 59セット</title></path>
+<text class="value" x="334" y="121" text-anchor="end">59セット</text>
+<text x="0" y="144">三頭</text>
+<path class="s" d="M56,134H99.2Q103.2,134 103.2,138V144Q103.2,148 99.2,148H56Z"><title>三頭: 38セット</title></path>
+<text class="value" x="334" y="145" text-anchor="end">38セット</text>
+<text x="0" y="168">二頭</text>
+<path class="s" d="M56,158H74.3Q78.3,158 78.3,162V168Q78.3,172 74.3,172H56Z"><title>二頭: 18セット</title></path>
+<text class="value" x="334" y="169" text-anchor="end">18セット</text>
+</svg>
