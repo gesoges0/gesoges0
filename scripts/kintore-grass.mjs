@@ -96,7 +96,7 @@ function cellTitle({ date, sets, cardio }) {
 }
 
 // GitHub の草と同じ英語 3 文字の月名
-const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 function monthLabels(weeks) {
   const starts = [];

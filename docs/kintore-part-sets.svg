@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="354" height="184" viewBox="0 0 354 184" role="img" aria-label="部位ごとのセット数（11/16〜12/13）の横棒グラフ">
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="224" viewBox="0 0 354 224" role="img" aria-label="部位ごとのセット数（過去1年）の横棒グラフ。2025/12/11〜2026/12/10 の合計">
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 12px; fill: #57606a; }
 .title { font-size: 14px; font-weight: 600; }
-.period { font-size: 13px; }
 .value { font-size: 13px; font-weight: 700; fill: #1f2328; }
 .halo { stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
 .grid { stroke: #e8eaee; stroke-width: 1px; }
@@ -20,24 +19,27 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
   .p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
 }
 </style>
-<text class="title" x="0" y="15">部位ごとのセット数</text>
-<text class="period" x="334" y="15" text-anchor="end">11/16〜12/13</text>
-<text x="0" y="48">肩</text>
-<path class="s" d="M56,38H258Q262,38 262,42V48Q262,52 258,52H56Z"><title>肩: 166セット</title></path>
-<text class="value" x="334" y="49" text-anchor="end">166セット</text>
-<text x="0" y="72">胸</text>
-<path class="s" d="M56,62H255.5Q259.5,62 259.5,66V72Q259.5,76 255.5,76H56Z"><title>胸: 164セット</title></path>
-<text class="value" x="334" y="73" text-anchor="end">164セット</text>
-<text x="0" y="96">背中</text>
-<path class="s" d="M56,86H183.5Q187.5,86 187.5,90V96Q187.5,100 183.5,100H56Z"><title>背中: 106セット</title></path>
-<text class="value" x="334" y="97" text-anchor="end">106セット</text>
-<text x="0" y="120">腹</text>
-<path class="s" d="M56,110H125.2Q129.2,110 129.2,114V120Q129.2,124 125.2,124H56Z"><title>腹: 59セット</title></path>
-<text class="value" x="334" y="121" text-anchor="end">59セット</text>
-<text x="0" y="144">三頭</text>
-<path class="s" d="M56,134H99.2Q103.2,134 103.2,138V144Q103.2,148 99.2,148H56Z"><title>三頭: 38セット</title></path>
-<text class="value" x="334" y="145" text-anchor="end">38セット</text>
-<text x="0" y="168">二頭</text>
-<path class="s" d="M56,158H74.3Q78.3,158 78.3,162V168Q78.3,172 74.3,172H56Z"><title>二頭: 18セット</title></path>
-<text class="value" x="334" y="169" text-anchor="end">18セット</text>
+<text class="title" x="0" y="15">部位ごとのセット数（過去1年）</text>
+<text class="sub" x="0" y="33">2025/12/11〜2026/12/10 の合計</text>
+<text x="0" y="64">胸</text>
+<path class="s" d="M56,54H238Q242,54 242,58V64Q242,68 238,68H56Z"><title>胸: 1,291セット</title></path>
+<text class="value" x="334" y="65" text-anchor="end">1,291セット</text>
+<text x="0" y="88">背中</text>
+<path class="s" d="M56,78H211.9Q215.9,78 215.9,82V88Q215.9,92 211.9,92H56Z"><title>背中: 1,110セット</title></path>
+<text class="value" x="334" y="89" text-anchor="end">1,110セット</text>
+<text x="0" y="112">肩</text>
+<path class="s" d="M56,102H123.9Q127.9,102 127.9,106V112Q127.9,116 123.9,116H56Z"><title>肩: 499セット</title></path>
+<text class="value" x="334" y="113" text-anchor="end">499セット</text>
+<text x="0" y="136">三頭</text>
+<path class="s" d="M56,126H111.1Q115.1,126 115.1,130V136Q115.1,140 111.1,140H56Z"><title>三頭: 410セット</title></path>
+<text class="value" x="334" y="137" text-anchor="end">410セット</text>
+<text x="0" y="160">脚</text>
+<path class="s" d="M56,150H105.6Q109.6,150 109.6,154V160Q109.6,164 105.6,164H56Z"><title>脚: 372セット</title></path>
+<text class="value" x="334" y="161" text-anchor="end">372セット</text>
+<text x="0" y="184">二頭</text>
+<path class="s" d="M56,174H74.9Q78.9,174 78.9,178V184Q78.9,188 74.9,188H56Z"><title>二頭: 159セット</title></path>
+<text class="value" x="334" y="185" text-anchor="end">159セット</text>
+<text x="0" y="208">腹</text>
+<path class="s" d="M56,198H63.8Q67.8,198 67.8,202V208Q67.8,212 63.8,212H56Z"><title>腹: 82セット</title></path>
+<text class="value" x="334" y="209" text-anchor="end">82セット</text>
 </svg>

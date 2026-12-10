@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="354" height="184" viewBox="0 0 354 184" role="img" aria-label="部位ごとの総ボリューム（11/16〜12/13）の横棒グラフ">
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="224" viewBox="0 0 354 224" role="img" aria-label="部位ごとの総ボリューム（過去1年）の横棒グラフ。2025/12/11〜2026/12/10 の合計（kg）">
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 12px; fill: #57606a; }
 .title { font-size: 14px; font-weight: 600; }
-.period { font-size: 13px; }
 .value { font-size: 13px; font-weight: 700; fill: #1f2328; }
 .halo { stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
 .grid { stroke: #e8eaee; stroke-width: 1px; }
@@ -20,24 +19,27 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
   .p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
 }
 </style>
-<text class="title" x="0" y="15">部位ごとの総ボリューム</text>
-<text class="period" x="334" y="15" text-anchor="end">11/16〜12/13</text>
-<text x="0" y="48">肩</text>
-<path class="s" d="M56,38H226Q230,38 230,42V48Q230,52 226,52H56Z"><title>肩: 67,382 kg</title></path>
-<text class="value" x="334" y="49" text-anchor="end">67,382 kg</text>
-<text x="0" y="72">胸</text>
-<path class="s" d="M56,62H211.8Q215.8,62 215.8,66V72Q215.8,76 211.8,76H56Z"><title>胸: 61,885 kg</title></path>
-<text class="value" x="334" y="73" text-anchor="end">61,885 kg</text>
-<text x="0" y="96">腹</text>
-<path class="s" d="M56,86H183Q187,86 187,90V96Q187,100 183,100H56Z"><title>腹: 50,714 kg</title></path>
-<text class="value" x="334" y="97" text-anchor="end">50,714 kg</text>
-<text x="0" y="120">背中</text>
-<path class="s" d="M56,110H145.4Q149.4,110 149.4,114V120Q149.4,124 145.4,124H56Z"><title>背中: 36,186 kg</title></path>
-<text class="value" x="334" y="121" text-anchor="end">36,186 kg</text>
-<text x="0" y="144">三頭</text>
-<path class="s" d="M56,134H74.3Q78.3,134 78.3,138V144Q78.3,148 74.3,148H56Z"><title>三頭: 8,650 kg</title></path>
-<text class="value" x="334" y="145" text-anchor="end">8,650 kg</text>
-<text x="0" y="168">二頭</text>
-<path class="s" d="M56,158H58.2Q60.5,158 60.5,160.25949544613349V169.74050455386651Q60.5,172 58.2,172H56Z"><title>二頭: 1,750 kg</title></path>
-<text class="value" x="334" y="169" text-anchor="end">1,750 kg</text>
+<text class="title" x="0" y="15">部位ごとの総ボリューム（過去1年）</text>
+<text class="sub" x="0" y="33">2025/12/11〜2026/12/10 の合計（kg）</text>
+<text x="0" y="64">背中</text>
+<path class="s" d="M56,54H226Q230,54 230,58V64Q230,68 226,68H56Z"><title>背中: 572,832 kg</title></path>
+<text class="value" x="334" y="65" text-anchor="end">572,832 kg</text>
+<text x="0" y="88">胸</text>
+<path class="s" d="M56,78H218Q222,78 222,82V88Q222,92 218,92H56Z"><title>胸: 546,490 kg</title></path>
+<text class="value" x="334" y="89" text-anchor="end">546,490 kg</text>
+<text x="0" y="112">脚</text>
+<path class="s" d="M56,102H164.2Q168.2,102 168.2,106V112Q168.2,116 164.2,116H56Z"><title>脚: 369,427 kg</title></path>
+<text class="value" x="334" y="113" text-anchor="end">369,427 kg</text>
+<text x="0" y="136">肩</text>
+<path class="s" d="M56,126H113.1Q117.1,126 117.1,130V136Q117.1,140 113.1,140H56Z"><title>肩: 201,243 kg</title></path>
+<text class="value" x="334" y="137" text-anchor="end">201,243 kg</text>
+<text x="0" y="160">三頭</text>
+<path class="s" d="M56,150H79.1Q83.1,150 83.1,154V160Q83.1,164 79.1,164H56Z"><title>三頭: 89,315 kg</title></path>
+<text class="value" x="334" y="161" text-anchor="end">89,315 kg</text>
+<text x="0" y="184">腹</text>
+<path class="s" d="M56,174H69.6Q73.6,174 73.6,178V184Q73.6,188 69.6,188H56Z"><title>腹: 57,978 kg</title></path>
+<text class="value" x="334" y="185" text-anchor="end">57,978 kg</text>
+<text x="0" y="208">二頭</text>
+<path class="s" d="M56,198H58.8Q61.5,198 61.5,200.7267059742595V209.2732940257405Q61.5,212 58.8,212H56Z"><title>二頭: 17,953 kg</title></path>
+<text class="value" x="334" y="209" text-anchor="end">17,953 kg</text>
 </svg>
