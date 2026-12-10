@@ -67,7 +67,7 @@ export function grassCells(days, endDate) {
 
 const CELL = 10;
 const STEP = 13;
-const LEFT = 34;
+const LEFT = 40; // 曜日の見出し（Mon, Wed, Fri）の幅 + 余白
 const HEADER = 24;
 const MONTH_ROW = 22;
 const GRID_TOP = HEADER + MONTH_ROW;
@@ -119,7 +119,7 @@ export function renderGrassSvg(weeks, { endDate }) {
   for (const { w, month } of monthLabels(weeks)) {
     out.push(`<text x="${LEFT + w * STEP}" y="${GRID_TOP - 7}">${MONTH_NAMES[month - 1]}</text>`);
   }
-  for (const [row, label] of [[1, '月'], [3, '水'], [5, '金']]) {
+  for (const [row, label] of [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']]) { // GitHub の草と同じ英語 3 文字
     out.push(`<text x="0" y="${GRID_TOP + row * STEP + 10}">${label}</text>`);
   }
   weeks.forEach((week, w) => {
