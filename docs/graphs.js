@@ -275,7 +275,7 @@
   var GRAPH_PERIODS = [['4', '1か月'], ['13', '3か月'], ['26', '半年'], ['52', '1年']];
   var GRAPH_METRICS = [['max', '最大重量'], ['e1rm', '推定1RM'], ['volume', '総重量']];
   // 部位の色は「部位」の並び順で決める（量の順位で塗り直さない）。9 番目以降の部位と部位なしは灰色の「その他」
-  var PART_COLORS = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
+  var PART_COLORS = ['#2a78d6', '#eb6834', '#971c49', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
   var PART_OTHER_COLOR = '#9aa0ab';
   var CHART = { series: '#2a78d6', series2: '#eb6834', seriesHover: '#5b9be3', grid: '#e8eaee', axis: '#8a909c', ring: '#ffffff' };
   var SVG_NS = 'http://www.w3.org/2000/svg';
