@@ -1,6 +1,6 @@
 // docs/data/kintore.json から、GitHub の草（contribution graph）と同じ形の SVG を作る。
-// README の <img> で表示するので、スクリプトも外部参照も使わず、色の切り替えは SVG 内の @media で行う。
-// 使い方: node scripts/kintore-grass.mjs [--end YYYY-MM-DD]（省略時は Asia/Tokyo の今日）→ docs/kintore-grass.svg
+// README の <picture> で GitHub のテーマに合わせて出し分けるので、ライト用とダーク用を別のファイルにする（スクリプトも外部参照も使わない）。
+// 使い方: node scripts/kintore-grass.mjs [--end YYYY-MM-DD]（省略時は Asia/Tokyo の今日）→ docs/kintore-grass-{light,dark}.svg
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -83,12 +83,16 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 rect { stroke: rgba(27, 31, 36, 0.06); stroke-width: 1px; }
 /* GitHub の草（緑）と見分けるため、赤の段階にする（dataviz の validate_palette.js --ordinal で検証済み） */
 .l0 { fill: #ebedf0; } .l1 { fill: #f19e9b; } .l2 { fill: #e5605e; } .l3 { fill: #bf2e2d; } .l4 { fill: #7f1a1a; }
-@media (prefers-color-scheme: dark) {
-  text { fill: #8b949e; }
-  rect { stroke: rgba(255, 255, 255, 0.05); }
-  .l0 { fill: #161b22; } .l1 { fill: #8a2323; } .l2 { fill: #c43a39; } .l3 { fill: #e8716f; } .l4 { fill: #f6b6b4; }
-}
 `;
+
+// ダーク用は STYLE のあとに足して上書きする
+const DARK_STYLE = `
+text { fill: #8b949e; }
+rect { stroke: rgba(255, 255, 255, 0.05); }
+.l0 { fill: #161b22; } .l1 { fill: #8a2323; } .l2 { fill: #c43a39; } .l3 { fill: #e8716f; } .l4 { fill: #f6b6b4; }
+`;
+
+export const THEMES = ['light', 'dark'];
 
 function cellTitle({ date, sets, cardio }) {
   if (sets > 0) return `${date}: ${sets}セット`;
@@ -108,11 +112,11 @@ function monthLabels(weeks) {
 }
 
 // 同じ cells と endDate からは常に同じ文字列を返す（日時や乱数を使わない）
-export function renderGrassSvg(weeks, { endDate }) {
+export function renderGrassSvg(weeks, { endDate, theme = 'light' }) {
   const total = weeks.flat().filter((c) => c.level > 0).length;
   const out = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="筋トレの草（${endDate} までの過去1年で ${total} 日）">`,
-    `<style>${STYLE}</style>`,
+    `<style>${theme === 'dark' ? STYLE + DARK_STYLE : STYLE}</style>`,
     `<text class="title" x="0" y="15">筋トレの草</text>`,
     `<text class="total" x="${WIDTH}" y="15" text-anchor="end">過去1年で ${total} 日</text>`
   ];
@@ -160,5 +164,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const endDate = parseEnd(process.argv.slice(2));
   const docs = new URL('../docs/', import.meta.url);
   const { days } = JSON.parse(readFileSync(new URL('data/kintore.json', docs), 'utf8'));
-  writeFileSync(new URL('kintore-grass.svg', docs), renderGrassSvg(grassCells(days, endDate), { endDate }));
+  const weeks = grassCells(days, endDate);
+  for (const theme of THEMES) writeFileSync(new URL(`kintore-grass-${theme}.svg`, docs), renderGrassSvg(weeks, { endDate, theme }));
 }

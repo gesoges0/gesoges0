@@ -54,12 +54,12 @@ test('部位ごとの横棒は多い順で、値が 0 の部位は出さない�
     day('2026-11-17', [rec('脚', 1, { bodyweight: true, sets: [{ weight: null, reps: 10 }] })])
   ]), END);
   const names = (svg) => [...svg.matchAll(/<text x="0" y="\d+">([^<]+)<\/text>/g)].map((m) => m[1]);
-  assert.deepEqual(names(out['kintore-part-sets.svg']), ['背中', '胸', '脚']);
-  assert.match(out['kintore-part-sets.svg'], />5セット</);
-  assert.deepEqual(names(out['kintore-part-volume.svg']), ['背中', '胸']);
-  assert.match(out['kintore-part-volume.svg'], /2,500 kg/);
+  assert.deepEqual(names(out['kintore-part-sets-light.svg']), ['背中', '胸', '脚']);
+  assert.match(out['kintore-part-sets-light.svg'], />5セット</);
+  assert.deepEqual(names(out['kintore-part-volume-light.svg']), ['背中', '胸']);
+  assert.match(out['kintore-part-volume-light.svg'], /2,500 kg/);
   const height = (svg) => svg.match(/height="(\d+)"/)[1];
-  assert.equal(height(out['kintore-part-sets.svg']), height(out['kintore-part-volume.svg']));
+  assert.equal(height(out['kintore-part-sets-light.svg']), height(out['kintore-part-volume-light.svg']));
 });
 
 test('見出しと説明に過去1年であることと日付の範囲を出す', async () => {
@@ -75,7 +75,8 @@ test('4 枚とも同じ入力からは同じ文字列になり、期間の記録
   const data = json([day('2026-11-16', [rec('胸', 2)])]);
   assert.deepEqual(renderCharts(data, END), renderCharts(data, END));
   const empty = renderCharts(json([]), END);
-  assert.deepEqual(Object.keys(empty), ['kintore-daily-sets.svg', 'kintore-part-stack.svg', 'kintore-part-sets.svg', 'kintore-part-volume.svg']);
+  assert.deepEqual(Object.keys(empty).sort(), ['daily-sets', 'part-sets', 'part-stack', 'part-volume']
+    .flatMap((n) => [`kintore-${n}-dark.svg`, `kintore-${n}-light.svg`]).sort());
   for (const svg of Object.values(empty)) assert.match(svg, /この期間の記録はありません/);
 });
 
@@ -83,5 +84,15 @@ test('部位名は SVG の文字としてエスケープする', async () => {
   const { renderCharts } = await load;
   const out = renderCharts(json([day('2026-11-16', [rec('<胸&>', 2)])], ['<胸&>']), END);
   for (const svg of Object.values(out)) assert.doesNotMatch(svg, /<胸/);
-  assert.match(out['kintore-part-stack.svg'], /&lt;胸&amp;&gt;/);
+  assert.match(out['kintore-part-stack-light.svg'], /&lt;胸&amp;&gt;/);
+});
+
+test('ライト用はライトの色だけ、ダーク用はダークの色で上書きする（OS の設定では切り替えない）', async () => {
+  const { renderCharts } = await load;
+  const out = renderCharts(json([day('2026-11-16', [rec('胸', 2)])]), END);
+  for (const [name, svg] of Object.entries(out)) {
+    assert.doesNotMatch(svg, /@media/, name);
+    if (name.endsWith('-light.svg')) assert.doesNotMatch(svg, /#0d1117/, name);
+    else assert.match(svg, /\.halo, \.ring \{ stroke: #0d1117; \}/, name);
+  }
 });

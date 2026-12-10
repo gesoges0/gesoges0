@@ -6,11 +6,6 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 rect { stroke: rgba(27, 31, 36, 0.06); stroke-width: 1px; }
 /* GitHub の草（緑）と見分けるため、赤の段階にする（dataviz の validate_palette.js --ordinal で検証済み） */
 .l0 { fill: #ebedf0; } .l1 { fill: #f19e9b; } .l2 { fill: #e5605e; } .l3 { fill: #bf2e2d; } .l4 { fill: #7f1a1a; }
-@media (prefers-color-scheme: dark) {
-  text { fill: #8b949e; }
-  rect { stroke: rgba(255, 255, 255, 0.05); }
-  .l0 { fill: #161b22; } .l1 { fill: #8a2323; } .l2 { fill: #c43a39; } .l3 { fill: #e8716f; } .l4 { fill: #f6b6b4; }
-}
 </style>
 <text class="title" x="0" y="15">筋トレの草</text>
 <text class="total" x="726" y="15" text-anchor="end">過去1年で 238 日</text>

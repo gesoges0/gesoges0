@@ -1,10 +1,10 @@
 // docs/data/kintore.json から、ページの「グラフ」の 4 つを README 用の SVG にする。
 // 期間は草と同じ「過去1年」（endDate までの 365 日）、積み上げは総ボリューム。数え方と色はページと同じ。
-// README の <img> で表示するので、スクリプトも外部参照も使わず、色の切り替えは SVG 内の @media で行う。
-// 使い方: node scripts/kintore-charts.mjs [--end YYYY-MM-DD]（省略時は Asia/Tokyo の今日）→ docs/kintore-*.svg
+// README の <picture> で GitHub のテーマに合わせて出し分けるので、ライト用とダーク用を別のファイルにする（スクリプトも外部参照も使わない）。
+// 使い方: node scripts/kintore-charts.mjs [--end YYYY-MM-DD]（省略時は Asia/Tokyo の今日）→ docs/kintore-*-{light,dark}.svg
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { MONTH_NAMES, parseEnd } from './kintore-grass.mjs';
+import { MONTH_NAMES, THEMES, parseEnd } from './kintore-grass.mjs';
 
 const DAYS = 365;
 const DAY_MS = 86400000;
@@ -85,15 +85,17 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 .s { fill: #2a78d6; } .sl { stroke: #2a78d6; }
 .p0 { fill: #2a78d6; } .p1 { fill: #aa691b; } .p2 { fill: #971c49; } .p3 { fill: #eda100; }
 .p4 { fill: #e87ba4; } .p5 { fill: #008300; } .p6 { fill: #6250d6; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
-@media (prefers-color-scheme: dark) {
-  text { fill: #8b949e; }
-  .value { fill: #e6edf3; }
-  .halo, .ring { stroke: #0d1117; }
-  .grid { stroke: #21262d; }
-  .s { fill: #3987e5; } .sl { stroke: #3987e5; }
-  .p0 { fill: #3987e5; } .p1 { fill: #8f6202; } .p2 { fill: #973754; } .p3 { fill: #c98500; }
-  .p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
-}
+`;
+
+// ダーク用は STYLE のあとに足して上書きする
+const DARK_STYLE = `
+text { fill: #8b949e; }
+.value { fill: #e6edf3; }
+.halo, .ring { stroke: #0d1117; }
+.grid { stroke: #21262d; }
+.s { fill: #3987e5; } .sl { stroke: #3987e5; }
+.p0 { fill: #3987e5; } .p1 { fill: #8f6202; } .p2 { fill: #973754; } .p3 { fill: #c98500; }
+.p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
 `;
 
 function niceScale(hi, count) {
@@ -110,10 +112,10 @@ function niceScale(hi, count) {
 const axisLabel = (v, top) => (top >= 10000 ? `${fmtNum(v / 1000)}K` : fmtNum(v));
 const r1 = (n) => Math.round(n * 10) / 10;
 
-function frame(width, height, label, title, sub, body) {
+function frame(width, height, label, title, sub, body, theme) {
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}">`,
-    `<style>${STYLE}</style>`,
+    `<style>${theme === 'dark' ? STYLE + DARK_STYLE : STYLE}</style>`,
     `<text class="title" x="0" y="15">${esc(title)}</text>`,
     `<text class="sub" x="0" y="33">${esc(sub)}</text>`,
     ...body,
@@ -145,13 +147,13 @@ function timeX(range, m) {
 
 // 毎日のセット数（合計）：トレーニングした日だけを結ぶ。
 // 点と最後の日の値は 40 日以下のときだけ描く（1 年分だと線が密になり、点も値も線に重なって読めない）
-export function renderDailySets({ range, dailySets }) {
+export function renderDailySets({ range, dailySets }, theme = 'light') {
   const H = 220;
   const m = { l: 44, r: 16, t: HEADER + 20, b: 24 };
   const title = '毎日のセット数（過去1年）';
   const sub = `${periodText(range)} ・ トレーニングした日のセット数の合計`;
   const label = `${title}の折れ線グラフ。${sub}`;
-  if (!dailySets.length) return frame(W, H, label, title, sub, [emptyText(W, H / 2)]);
+  if (!dailySets.length) return frame(W, H, label, title, sub, [emptyText(W, H / 2)], theme);
   const hi = Math.max(...dailySets.map((d) => d.value));
   const scale = niceScale(hi + Math.max(1, hi * 0.1), 4);
   const x = timeX(range, m);
@@ -161,24 +163,24 @@ export function renderDailySets({ range, dailySets }) {
   if (pts.length > 1) {
     body.push(`<polyline class="sl" points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
   }
-  if (dailySets.length > 40) return frame(W, H, label, title, sub, body);
+  if (dailySets.length > 40) return frame(W, H, label, title, sub, body, theme);
   dailySets.forEach((d, i) => {
     body.push(`<circle class="s ring" cx="${pts[i][0]}" cy="${pts[i][1]}" r="4" stroke-width="2"><title>${monthDay(d.date)}: ${d.value}セット</title></circle>`);
   });
   const [lx, ly] = pts.at(-1);
   const right = lx > W - 60;
   body.push(`<text class="value halo" x="${right ? lx - 8 : lx + 8}" y="${Math.max(m.t - 6, ly - 10)}" text-anchor="${right ? 'end' : 'start'}">${dailySets.at(-1).value}セット</text>`);
-  return frame(W, H, label, title, sub, body);
+  return frame(W, H, label, title, sub, body, theme);
 }
 
 // 部位ごとの毎日の積み上げ（総ボリューム）。層の間は地の色の線で区切る
-export function renderStack({ range, stack }) {
+export function renderStack({ range, stack }, theme = 'light') {
   const H = 260;
   const m = { l: 44, r: 16, t: HEADER + 40, b: 24 };
   const title = '部位ごとの毎日の積み上げ（総ボリューム・過去1年）';
   const sub = `${periodText(range)} ・ トレーニングした日ごとの重量×回数の合計（kg）を部位で積み上げ`;
   const label = `${title}の積み上げ面グラフ。${sub}`;
-  if (!stack.days.length) return frame(W, H, label, title, sub, [emptyText(W, H / 2)]);
+  if (!stack.days.length) return frame(W, H, label, title, sub, [emptyText(W, H / 2)], theme);
   const cls = (layer) => (layer.slot === null ? 'po' : `p${layer.slot}`);
   const body = [];
   let lx = 0;
@@ -207,13 +209,13 @@ export function renderStack({ range, stack }) {
     });
     body.push(`<polygon class="${cls(layer)}${ring}" points="${upper.concat(lower).join(' ')}"><title>${esc(layer.name)}</title></polygon>`);
   });
-  return frame(W, H, label, title, sub, body);
+  return frame(W, H, label, title, sub, body, theme);
 }
 
 // 部位ごとのセット数・総ボリューム：多い順の横棒（1 色）。値は棒の先。0 の部位は出さない。
 // 2 枚を README で横に並べるので、幅は半分にして、行数（rows）を 2 枚でそろえられるようにする
 export const HBAR_W = 354;
-export function renderHBars({ range, parts }, metric, rows) {
+export function renderHBars({ range, parts }, metric, rows, theme = 'light') {
   const title = metric === 'sets' ? '部位ごとのセット数（過去1年）' : '部位ごとの総ボリューム（過去1年）';
   const sub = `${periodText(range)} の合計${metric === 'sets' ? '' : '（kg）'}`;
   const valueOf = (p) => p[metric];
@@ -223,7 +225,7 @@ export function renderHBars({ range, parts }, metric, rows) {
   const top = HEADER + 12;
   const H = top + Math.max(rows ?? list.length, list.length, 1) * ROW + 4;
   const label = `${title}の横棒グラフ。${sub}`;
-  if (!list.length) return frame(HBAR_W, H, label, title, sub, [emptyText(HBAR_W, top + 16)]);
+  if (!list.length) return frame(HBAR_W, H, label, title, sub, [emptyText(HBAR_W, top + 16)], theme);
   const labelW = 56;
   const right = HBAR_W - 20; // 横に並べたとき、隣の部位名とくっつかないよう右に余白を残す
   const valueW = metric === 'sets' ? 84 : 96; // 1 年分だと「1,291セット」「572,832 kg」くらいまで伸びる
@@ -240,19 +242,21 @@ export function renderHBars({ range, parts }, metric, rows) {
     body.push(`<path class="s" d="M${x0},${y + 2}H${r1(x1 - r)}Q${x1},${y + 2} ${x1},${y + 2 + r}V${y + 16 - r}Q${x1},${y + 16} ${r1(x1 - r)},${y + 16}H${x0}Z"><title>${esc(p.name)}: ${format(valueOf(p))}</title></path>`);
     body.push(`<text class="value" x="${right}" y="${y + 13}" text-anchor="end">${format(valueOf(p))}</text>`);
   });
-  return frame(HBAR_W, H, label, title, sub, body);
+  return frame(HBAR_W, H, label, title, sub, body, theme);
 }
 
-// 4 枚の SVG。{ ファイル名: 中身 }
+// 4 枚 × ライト・ダークの SVG。{ ファイル名: 中身 }
 export function renderCharts(json, endDate) {
   const data = chartData(json, endDate);
   const rows = Math.max(data.parts.filter((p) => p.sets > 0).length, data.parts.filter((p) => p.volume > 0).length);
-  return {
-    'kintore-daily-sets.svg': renderDailySets(data),
-    'kintore-part-stack.svg': renderStack(data),
-    'kintore-part-sets.svg': renderHBars(data, 'sets', rows),
-    'kintore-part-volume.svg': renderHBars(data, 'volume', rows)
-  };
+  const out = {};
+  for (const theme of THEMES) {
+    out[`kintore-daily-sets-${theme}.svg`] = renderDailySets(data, theme);
+    out[`kintore-part-stack-${theme}.svg`] = renderStack(data, theme);
+    out[`kintore-part-sets-${theme}.svg`] = renderHBars(data, 'sets', rows, theme);
+    out[`kintore-part-volume-${theme}.svg`] = renderHBars(data, 'volume', rows, theme);
+  }
+  return out;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -9,15 +9,6 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 .s { fill: #2a78d6; } .sl { stroke: #2a78d6; }
 .p0 { fill: #2a78d6; } .p1 { fill: #aa691b; } .p2 { fill: #971c49; } .p3 { fill: #eda100; }
 .p4 { fill: #e87ba4; } .p5 { fill: #008300; } .p6 { fill: #6250d6; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
-@media (prefers-color-scheme: dark) {
-  text { fill: #8b949e; }
-  .value { fill: #e6edf3; }
-  .halo, .ring { stroke: #0d1117; }
-  .grid { stroke: #21262d; }
-  .s { fill: #3987e5; } .sl { stroke: #3987e5; }
-  .p0 { fill: #3987e5; } .p1 { fill: #8f6202; } .p2 { fill: #973754; } .p3 { fill: #c98500; }
-  .p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
-}
 </style>
 <text class="title" x="0" y="15">部位ごとの総ボリューム（過去1年）</text>
 <text class="sub" x="0" y="33">2025/12/11〜2026/12/10 の合計（kg）</text>
