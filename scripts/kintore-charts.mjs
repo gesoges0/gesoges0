@@ -83,8 +83,9 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 .grid { stroke: #e8eaee; stroke-width: 1px; }
 .ring { stroke: #ffffff; }
 .s { fill: #2a78d6; } .sl { stroke: #2a78d6; }
-.p0 { fill: #2a78d6; } .p1 { fill: #aa691b; } .p2 { fill: #971c49; } .p3 { fill: #eda100; }
-.p4 { fill: #e87ba4; } .p5 { fill: #008300; } .p6 { fill: #6250d6; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
+/* 部位の色。docs/graphs.js の PART_COLORS と同じ。3・4 番目（三頭・二頭）はわざと控えめ */
+.p0 { fill: #2a78d6; } .p1 { fill: #b93a13; } .p2 { fill: #d6cfa2; } .p3 { fill: #4d7054; }
+.p4 { fill: #890294; } .p5 { fill: #5ebc36; } .p6 { fill: #fe7bb5; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
 `;
 
 // ダーク用は STYLE のあとに足して上書きする
@@ -94,8 +95,8 @@ text { fill: #8b949e; }
 .halo, .ring { stroke: #0d1117; }
 .grid { stroke: #21262d; }
 .s { fill: #3987e5; } .sl { stroke: #3987e5; }
-.p0 { fill: #3987e5; } .p1 { fill: #8f6202; } .p2 { fill: #973754; } .p3 { fill: #c98500; }
-.p4 { fill: #d55181; } .p5 { fill: #008300; } .p6 { fill: #9085e9; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
+.p0 { fill: #3987e5; } .p1 { fill: #f7511f; } .p2 { fill: #86563b; } .p3 { fill: #86a3b8; }
+.p4 { fill: #764c9d; } .p5 { fill: #2e9e52; } .p6 { fill: #e84da8; } .p7 { fill: #e66767; } .po { fill: #6e7681; }
 `;
 
 function niceScale(hi, count) {
@@ -196,8 +197,8 @@ export function renderStack({ range, stack }, theme = 'light') {
   body.push(...timeAxes(range, scale, x, y, m, H));
   // 1 日しかないときは幅 8px の帯にして見えるようにする
   const xs = (d) => (stack.days.length === 1 ? [x(d.date) - 4, x(d.date) + 4] : [x(d.date)]);
-  // 日が 40 を超えると区切り線が細かくなりすぎるので区切らない（ページと同じ）
-  const ring = stack.days.length > 40 ? '' : ' ring" stroke-width="1.5" stroke-linejoin="round';
+  // 隣り合う層は地の色の線で区切る。日が 40 を超えると 1.5px では山が線で埋まるので細くする
+  const ring = ` ring" stroke-width="${stack.days.length > 40 ? 0.6 : 1.5}" stroke-linejoin="round`;
   stack.layers.forEach((layer, li) => {
     const upper = [];
     const lower = [];
