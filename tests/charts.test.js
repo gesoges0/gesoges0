@@ -9,20 +9,19 @@ const rec = (part, n, extra = {}) => ({ exercise: `${part}の種目`, part, body
 const day = (date, records, cardio = []) => ({ date, workoutSeconds: null, records, cardio });
 const json = (days, parts = ['胸', '背中', '脚']) => ({ version: 1, generatedAt: '2026-12-10T07:00:00+09:00', parts, days });
 
-// 2026-12-10 は木曜。その週の月曜は 12/7、3 週前の月曜は 11/16、その週の日曜は 12/13
 const END = '2026-12-10';
 
-test('期間はページの既定「1か月」と同じ、月曜はじまりの 4 週（endDate の週の日曜まで）', async () => {
+test('期間は草と同じ過去1年（endDate までの 365 日）', async () => {
   const { chartRange } = await load;
-  assert.deepEqual(chartRange(END), { start: '2026-11-16', end: '2026-12-13' });
-  assert.deepEqual(chartRange('2026-12-07'), { start: '2026-11-16', end: '2026-12-13' });
-  assert.deepEqual(chartRange('2026-12-13'), { start: '2026-11-16', end: '2026-12-13' });
+  assert.deepEqual(chartRange(END), { start: '2025-12-11', end: '2026-12-10' });
+  assert.deepEqual(chartRange('2024-12-31'), { start: '2024-01-02', end: '2024-12-31' });
 });
 
 test('毎日のセット数は期間内でセットのある日だけ。有酸素だけの日と期間外の日は入らない', async () => {
   const { chartData } = await load;
   const { dailySets } = chartData(json([
-    day('2026-11-15', [rec('胸', 9)]),
+    day('2025-12-10', [rec('胸', 9)]),
+    day('2026-12-11', [rec('胸', 9)]),
     day('2026-11-16', [rec('胸', 3), rec('背中', 2)]),
     day('2026-11-20', [], [{ exercise: 'ジョギング', seconds: 600, km: 2, kcal: 100 }]),
     day('2026-12-10', [rec('脚', 4)])
@@ -56,11 +55,19 @@ test('部位ごとの横棒は多い順で、値が 0 の部位は出さない�
   ]), END);
   const names = (svg) => [...svg.matchAll(/<text x="0" y="\d+">([^<]+)<\/text>/g)].map((m) => m[1]);
   assert.deepEqual(names(out['kintore-part-sets.svg']), ['背中', '胸', '脚']);
-  assert.match(out['kintore-part-sets.svg'], /5セット/);
+  assert.match(out['kintore-part-sets.svg'], />5セット</);
   assert.deepEqual(names(out['kintore-part-volume.svg']), ['背中', '胸']);
   assert.match(out['kintore-part-volume.svg'], /2,500 kg/);
   const height = (svg) => svg.match(/height="(\d+)"/)[1];
   assert.equal(height(out['kintore-part-sets.svg']), height(out['kintore-part-volume.svg']));
+});
+
+test('見出しと説明に過去1年であることと日付の範囲を出す', async () => {
+  const { renderCharts } = await load;
+  for (const svg of Object.values(renderCharts(json([day('2026-11-16', [rec('胸', 2)])]), END))) {
+    assert.match(svg, /class="title"[^>]*>[^<]*過去1年/);
+    assert.match(svg, /2025\/12\/11〜2026\/12\/10/);
+  }
 });
 
 test('4 枚とも同じ入力からは同じ文字列になり、期間の記録がなければその旨を出す', async () => {
