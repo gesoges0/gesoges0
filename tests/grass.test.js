@@ -89,3 +89,15 @@ test('月の見出しは日曜がその月に入った最初の列に出し、�
   // 最初の列は 2025-12-28。次の 1 月（2026-01-04）まで 1 列しかないので 12 月は出さない
   assert.deepEqual(monthsOf(svg2), ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
 });
+
+test('ライト用はライトの色だけ、ダーク用はダークの色で上書きする（OS の設定では切り替えない）', async () => {
+  const { grassCells, renderGrassSvg } = await load;
+  const weeks = grassCells([day('2026-12-01', 30)], END);
+  const light = renderGrassSvg(weeks, { endDate: END });
+  const dark = renderGrassSvg(weeks, { endDate: END, theme: 'dark' });
+  assert.equal(renderGrassSvg(weeks, { endDate: END, theme: 'light' }), light);
+  for (const svg of [light, dark]) assert.doesNotMatch(svg, /@media/);
+  assert.doesNotMatch(light, /#161b22/);
+  assert.match(dark, /\.l0 \{ fill: #161b22; \}/);
+  assert.equal(dark.replace(/<style>[\s\S]*<\/style>/, ''), light.replace(/<style>[\s\S]*<\/style>/, ''));
+});
