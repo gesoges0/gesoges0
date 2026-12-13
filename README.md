@@ -10,7 +10,7 @@
 <p><a href="https://gesoges0.github.io/gesoges0/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-sets-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-sets-light.svg" alt="部位ごとのセット数（過去1年）"></picture></a> <a href="https://gesoges0.github.io/gesoges0/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-volume-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-volume-light.svg" alt="部位ごとの総ボリューム（過去1年）"></picture></a></p>
 
 <!-- mitana:start -->
-### 🎬 今週観た作品（12/14（月）〜12/14（月））
+### 🎬 今週観た作品（12/13（日）〜12/14（月））
 
 | 観た日 | タイトル | シリーズ | ジャンル | サービス | 評価 |
 | --- | --- | --- | --- | --- | --- |

@@ -1,5 +1,5 @@
 // docs/data/mitana.json から「今週観た作品」を Markdown にして、README.md の目印の間を書き換える。
-// 週は月曜はじまりで、今日（Asia/Tokyo）までの視聴を新しい順に表で並べる。同じ週に 2 回観た作品は 2 行になる。
+// 週は筋トレメモ（kintore-memo のカレンダーと README の草）に合わせて日曜はじまりで、今日（Asia/Tokyo）までの視聴を新しい順に表で並べる。同じ週に 2 回観た作品は 2 行になる。
 // 使い方: node scripts/mitana-week.mjs [--today YYYY-MM-DD]（省略時は Asia/Tokyo の今日）
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ const toDate = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 export function weekStart(today) {
   const ms = toMs(today);
-  return toDate(ms - ((new Date(ms).getUTCDay() + 6) % 7) * DAY_MS);
+  return toDate(ms - new Date(ms).getUTCDay() * DAY_MS);
 }
 
 export function weekViewings(items, today) {
