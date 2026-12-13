@@ -28,7 +28,7 @@ test('週は月曜はじまりで、今日までの視聴を新しい順に並�
   assert.deepEqual(weekViewings(items, TODAY).map((r) => r.item.title), ['今日', '月曜']);
 });
 
-test('同じ週に 2 回観た作品は 2 行になり、行にはシリーズ・ジャンル・サービス・評価が出る', async () => {
+test('表で並べ、同じ週に 2 回観た作品は 2 行になる', async () => {
   const { renderSection } = await load;
   const items = [item('逆襲のシャア', [['2026-12-14', 'Netflix'], ['2026-12-16', 'dアニメストア']], {
     series: '機動戦士ガンダム', genre_label: 'アニメ', rating: 5, url: 'https://example.com/char'
@@ -36,9 +36,17 @@ test('同じ週に 2 回観た作品は 2 行になり、行にはシリーズ�
   assert.equal(renderSection(items, TODAY), [
     '### 🎬 今週観た作品（12/14（月）〜12/16（水））',
     '',
-    '- 12/16（水） **[逆襲のシャア](https://example.com/char)** 機動戦士ガンダム · アニメ · dアニメストア · ★★★★★',
-    '- 12/14（月） **[逆襲のシャア](https://example.com/char)** 機動戦士ガンダム · アニメ · Netflix · ★★★★★'
+    '| 観た日 | タイトル | シリーズ | ジャンル | サービス | 評価 |',
+    '| --- | --- | --- | --- | --- | --- |',
+    '| 12/16（水） | [逆襲のシャア](https://example.com/char) | 機動戦士ガンダム | アニメ | dアニメストア | ★★★★★ |',
+    '| 12/14（月） | [逆襲のシャア](https://example.com/char) | 機動戦士ガンダム | アニメ | Netflix | ★★★★★ |'
   ].join('\n'));
+});
+
+test('シリーズ・リンク・評価がない作品は空のセルにする', async () => {
+  const { renderSection } = await load;
+  const out = renderSection([item('PERFECT DAYS', [['2026-12-15', 'Prime Video']])], TODAY);
+  assert.ok(out.endsWith('| 12/15（火） | PERFECT DAYS |  | 映画 | Prime Video |  |'));
 });
 
 test('観ていない週は「まだありません」と出す', async () => {
@@ -48,8 +56,8 @@ test('観ていない週は「まだありません」と出す', async () => {
 
 test('タイトルの Markdown 記号と URL の括弧をエスケープする', async () => {
   const { renderSection } = await load;
-  const out = renderSection([item('[推しの子] *特別編*', [['2026-12-15', 'ABEMA']], { url: 'https://example.com/a_(b)' })], TODAY);
-  assert.ok(out.includes('**[\\[推しの子\\] \\*特別編\\*](https://example.com/a_%28b%29)**'));
+  const out = renderSection([item('[推しの子] *特別編* | 前編', [['2026-12-15', 'ABEMA']], { url: 'https://example.com/a_(b)' })], TODAY);
+  assert.ok(out.includes('| [\\[推しの子\\] \\*特別編\\* \\| 前編](https://example.com/a_%28b%29) |'));
 });
 
 test('README の目印の間だけを書き換え、目印がなければ止まる', async () => {

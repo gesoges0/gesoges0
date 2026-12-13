@@ -18,6 +18,11 @@ img { max-width: 100%; }
 ul { margin: 0 0 12px; padding-left: 1.6em; }
 li { margin: 2px 0; break-inside: avoid; }
 p:has(img) { break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { padding: 5px 8px; border: 1px solid #d1d9e0; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; white-space: nowrap; }
+td:first-child { white-space: nowrap; }
+tr { break-inside: avoid; }
 `;
 
 const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

@@ -1,5 +1,5 @@
 // docs/data/mitana.json から「今週観た作品」を Markdown にして、README.md の目印の間を書き換える。
-// 週は月曜はじまりで、今日（Asia/Tokyo）までの視聴を新しい順に並べる。同じ週に 2 回観た作品は 2 行になる。
+// 週は月曜はじまりで、今日（Asia/Tokyo）までの視聴を新しい順に表で並べる。同じ週に 2 回観た作品は 2 行になる。
 // 使い方: node scripts/mitana-week.mjs [--today YYYY-MM-DD]（省略時は Asia/Tokyo の今日）
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -36,17 +36,25 @@ function label(date) {
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${WEEKDAYS[d.getUTCDay()]}）`;
 }
 
-function line({ item, date, service }) {
+function row({ item, date, service }) {
   const title = escapeText(item.title);
-  const name = item.url ? `[${title}](${escapeUrl(item.url)})` : title;
-  const meta = [item.series && escapeText(item.series), item.genre_label, escapeText(service), item.rating && '★'.repeat(item.rating)];
-  return `- ${label(date)} **${name}** ${meta.filter(Boolean).join(' · ')}`;
+  const cells = [
+    label(date),
+    item.url ? `[${title}](${escapeUrl(item.url)})` : title,
+    escapeText(item.series),
+    item.genre_label,
+    escapeText(service),
+    item.rating ? '★'.repeat(item.rating) : ''
+  ];
+  return `| ${cells.join(' | ')} |`;
 }
+
+const TABLE_HEAD = '| 観た日 | タイトル | シリーズ | ジャンル | サービス | 評価 |\n| --- | --- | --- | --- | --- | --- |';
 
 export function renderSection(items, today) {
   const rows = weekViewings(items, today);
   const heading = `### 🎬 今週観た作品（${label(weekStart(today))}〜${label(today)}）`;
-  const body = rows.length ? rows.map(line).join('\n') : '今週はまだありません。';
+  const body = rows.length ? [TABLE_HEAD, ...rows.map(row)].join('\n') : '今週はまだありません。';
   return `${heading}\n\n${body}`;
 }
 

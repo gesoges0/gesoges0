@@ -45,7 +45,7 @@ README にはほかに、ページの「グラフ」と同じ 4 つ（毎日の�
    - GCP への認証は kintore と同じく Workload Identity 連携（鍵なし）。GCP 側の条件はこの workflow のパスと main ブランチに固定していて、読めるのは `items.json` だけ
    - 中身が `exported_at` 以外変わっていなければコミットしない
 
-プロフィールの README の筋トレの画像の下に「今週観た作品」を出します。`scripts/mitana-week.mjs` が `docs/data/mitana.json` から、月曜はじまりの今週（日本時間の今日まで）の視聴を新しい順に Markdown にして、README の `<!-- mitana:start -->` と `<!-- mitana:end -->` の間を書き換えます。週が日付とともに進むので、`mitana-fetch.yml` がデータの変化にかかわらず毎日作り直します。手元では `node scripts/mitana-week.mjs [--today YYYY-MM-DD]` です。
+プロフィールの README の筋トレの画像の下に「今週観た作品」を出します。`scripts/mitana-week.mjs` が `docs/data/mitana.json` から、月曜はじまりの今週（日本時間の今日まで）の視聴を新しい順に Markdown の表（観た日・タイトル・シリーズ・ジャンル・サービス・評価）にして、README の `<!-- mitana:start -->` と `<!-- mitana:end -->` の間を書き換えます。週が日付とともに進むので、`mitana-fetch.yml` がデータの変化にかかわらず毎日作り直します。手元では `node scripts/mitana-week.mjs [--today YYYY-MM-DD]` です。
 
 毎週月曜 6:16 JST に `.github/workflows/readme-pdf.yml` が、終わった週（月曜〜日曜）の README を PDF にして `archive/readme/{日曜の日付}.pdf` にコミットします。「今週観た作品」は日曜までの視聴で作り直してから描きます（リポジトリの README は変えません）。描画は GitHub の Markdown API、PDF 化は headless Chrome で、画像はライト用を使います。過去の週を作るときは、手動実行で `week_end`（日曜）を指定します。
 
