@@ -45,6 +45,8 @@ README にはほかに、ページの「グラフ」と同じ 4 つ（毎日の�
    - GCP への認証は kintore と同じく Workload Identity 連携（鍵なし）。GCP 側の条件はこの workflow のパスと main ブランチに固定していて、読めるのは `items.json` だけ
    - 中身が `exported_at` 以外変わっていなければコミットしない
 
+プロフィールの README の筋トレの画像の下に「今週観た作品」を出します。`scripts/mitana-week.mjs` が `docs/data/mitana.json` から、月曜はじまりの今週（日本時間の今日まで）の視聴を新しい順に Markdown にして、README の `<!-- mitana:start -->` と `<!-- mitana:end -->` の間を書き換えます。週が日付とともに進むので、`mitana-fetch.yml` がデータの変化にかかわらず毎日作り直します。手元では `node scripts/mitana-week.mjs [--today YYYY-MM-DD]` です。
+
 `mitana.json` に入るのは、作品のタイトル・シリーズ・ジャンル・観た日とサービス・観る予定のサービス・評価・作品のリンク・登録日時だけです。コメント、アカウント情報、ID は入りません。
 
 リポジトリの Variables に `MITANA_WORKLOAD_IDENTITY_PROVIDER` と `MITANA_PAGES_BUCKET`（`gs://` なし）を登録します。
