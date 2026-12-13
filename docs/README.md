@@ -47,6 +47,8 @@ README にはほかに、ページの「グラフ」と同じ 4 つ（毎日の�
 
 プロフィールの README の筋トレの画像の下に「今週観た作品」を出します。`scripts/mitana-week.mjs` が `docs/data/mitana.json` から、月曜はじまりの今週（日本時間の今日まで）の視聴を新しい順に Markdown にして、README の `<!-- mitana:start -->` と `<!-- mitana:end -->` の間を書き換えます。週が日付とともに進むので、`mitana-fetch.yml` がデータの変化にかかわらず毎日作り直します。手元では `node scripts/mitana-week.mjs [--today YYYY-MM-DD]` です。
 
+毎週月曜 6:16 JST に `.github/workflows/readme-pdf.yml` が、終わった週（月曜〜日曜）の README を PDF にして `archive/readme/{日曜の日付}.pdf` にコミットします。「今週観た作品」は日曜までの視聴で作り直してから描きます（リポジトリの README は変えません）。描画は GitHub の Markdown API、PDF 化は headless Chrome で、画像はライト用を使います。過去の週を作るときは、手動実行で `week_end`（日曜）を指定します。
+
 `mitana.json` に入るのは、作品のタイトル・シリーズ・ジャンル・観た日とサービス・観る予定のサービス・評価・作品のリンク・登録日時だけです。コメント、アカウント情報、ID は入りません。
 
 リポジトリの Variables に `MITANA_WORKLOAD_IDENTITY_PROVIDER` と `MITANA_PAGES_BUCKET`（`gs://` なし）を登録します。

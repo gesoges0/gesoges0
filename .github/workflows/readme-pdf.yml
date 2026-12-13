@@ -1,0 +1,76 @@
+name: README を週ごとに PDF で保存
+
+on:
+  schedule:
+    # 月曜 6:16 JST。日曜の視聴は月曜 5:00 JST の書き出しと 5:36 JST の mitana-fetch.yml で揃う
+    - cron: "16 21 * * 0"
+  workflow_dispatch:
+    inputs:
+      week_end:
+        description: 週の終わり（日曜、YYYY-MM-DD）。空なら直前の日曜
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: readme-pdf
+  cancel-in-progress: false
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: 週の終わりを決める
+        id: week
+        env:
+          INPUT: ${{ inputs.week_end }}
+        run: |
+          WEEK_END="${INPUT:-$(TZ=Asia/Tokyo date -d 'last sunday' +%F)}"
+          if [ "$(date -d "${WEEK_END}" +%u)" != 7 ]; then
+            echo "週の終わりは日曜にしてください: ${WEEK_END}"
+            exit 1
+          fi
+          echo "end=${WEEK_END}" >> "$GITHUB_OUTPUT"
+
+      - name: 日本語フォントを入れる
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-color-emoji
+
+      # README の「今週観た作品」を、終わった週（月曜〜日曜）で作り直してから描く。リポジトリの README は変えない
+      - name: README を HTML にする
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK_END: ${{ steps.week.outputs.end }}
+        run: |
+          node scripts/mitana-week.mjs --today "${WEEK_END}"
+          jq -n --rawfile text README.md '{text: $text, mode: "gfm", context: env.GITHUB_REPOSITORY}' \
+            | gh api -X POST /markdown --input - > "${RUNNER_TEMP}/body.html"
+          git checkout -- README.md
+          node scripts/readme-pdf.mjs "${RUNNER_TEMP}/body.html" "${RUNNER_TEMP}/readme.html" "${WEEK_END}"
+
+      - name: PDF にする
+        env:
+          WEEK_END: ${{ steps.week.outputs.end }}
+        run: |
+          mkdir -p archive/readme
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --virtual-time-budget=15000 \
+            --print-to-pdf="archive/readme/${WEEK_END}.pdf" "file://${RUNNER_TEMP}/readme.html"
+          test -s "archive/readme/${WEEK_END}.pdf"
+
+      - name: コミットして push
+        env:
+          WEEK_END: ${{ steps.week.outputs.end }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "archive/readme/${WEEK_END}.pdf"
+          git commit -m "README の PDF（${WEEK_END} までの週）を保存"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
