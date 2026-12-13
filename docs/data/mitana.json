@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "exported_at": "2026-12-13T18:31:23.805353+00:00",
+  "items": [
+    {
+      "title": "43. 連続怪死！エンジェルメーカー事件～妻たちが死神になった村～",
+      "series": "ダークサイドミステリー",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 4,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026162459SA000/",
+      "created_at": "2026-12-13T17:52:52.293724+00:00"
+    },
+    {
+      "title": "39. ようこそ！地獄ワンダーランドへ　～人類が生んだ最恐世界のすべて～",
+      "series": "ダークサイドミステリー",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 2,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026155536SA000/",
+      "created_at": "2026-12-13T17:54:42.123460+00:00"
+    },
+    {
+      "title": "115. 人間国宝　女形に生きた男たち",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 3,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026154387SA000/",
+      "created_at": "2026-12-13T17:55:29.286288+00:00"
+    },
+    {
+      "title": "7. 「スターリンとプーチン」",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 4,
+      "url": "https://www.nhk-ondemand.jp/goods/G2022120592SA000/",
+      "created_at": "2026-12-13T17:55:52.056944+00:00"
+    },
+    {
+      "title": "139. 中国人民解放軍",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 5,
+      "url": "https://www.primevideo.com/-/ja/detail/0JUAFPKUMLY9S96IZ1YB2FEYMU",
+      "created_at": "2026-12-13T17:56:23.299606+00:00"
+    },
+    {
+      "title": "110. ロシア革命　世界を覆ったユートピア幻想",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 5,
+      "url": "https://www.nhk-ondemand.jp/goods/G2025150894SA000/",
+      "created_at": "2026-12-13T17:56:50.300425+00:00"
+    }
+  ]
+}
