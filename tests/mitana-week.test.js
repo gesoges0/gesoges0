@@ -10,22 +10,23 @@ const item = (title, viewings, extra = {}) => ({
   ...extra
 });
 
-// 2026-12-16 は水曜。その週は月曜 12/14 から
+// 2026-12-16 は水曜。その週は日曜 12/13 から
 const TODAY = '2026-12-16';
 
-test('週は月曜はじまりで、今日までの視聴を新しい順に並べる', async () => {
+test('週は日曜はじまりで、今日までの視聴を新しい順に並べる', async () => {
   const { weekViewings, weekStart } = await load;
-  assert.equal(weekStart(TODAY), '2026-12-14');
-  assert.equal(weekStart('2026-12-14'), '2026-12-14');
-  assert.equal(weekStart('2026-12-20'), '2026-12-14');
+  assert.equal(weekStart(TODAY), '2026-12-13');
+  assert.equal(weekStart('2026-12-13'), '2026-12-13');
+  assert.equal(weekStart('2026-12-19'), '2026-12-13');
+  assert.equal(weekStart('2026-12-20'), '2026-12-20');
   const items = [
-    item('先週', [['2026-12-13', 'Netflix']]),
-    item('月曜', [['2026-12-14', 'Netflix']]),
+    item('先週の土曜', [['2026-12-12', 'Netflix']]),
+    item('日曜', [['2026-12-13', 'Netflix']]),
     item('今日', [['2026-12-16', 'Hulu']]),
     item('未来', [['2026-12-17', 'Hulu']]),
     item('観たい', [])
   ];
-  assert.deepEqual(weekViewings(items, TODAY).map((r) => r.item.title), ['今日', '月曜']);
+  assert.deepEqual(weekViewings(items, TODAY).map((r) => r.item.title), ['今日', '日曜']);
 });
 
 test('表で並べ、同じ週に 2 回観た作品は 2 行になる', async () => {
@@ -34,7 +35,7 @@ test('表で並べ、同じ週に 2 回観た作品は 2 行になる', async ()
     series: '機動戦士ガンダム', genre_label: 'アニメ', rating: 5, url: 'https://example.com/char'
   })];
   assert.equal(renderSection(items, TODAY), [
-    '### 🎬 今週観た作品（12/14（月）〜12/16（水））',
+    '### 🎬 今週観た作品（12/13（日）〜12/16（水））',
     '',
     '| 観た日 | タイトル | シリーズ | ジャンル | サービス | 評価 |',
     '| --- | --- | --- | --- | --- | --- |',
