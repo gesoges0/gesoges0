@@ -1,0 +1,55 @@
+name: mitana.json を取得
+
+on:
+  schedule:
+    # 毎時 0 分は GitHub のスケジュール実行が混み、捨てられることがあるのでずらす
+    - cron: "36 20 * * *" # 毎日 5:36 JST（MITANA の書き出しは 5:00 JST）
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fetch-mitana-json
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # サービスアカウントを使わない直接の Workload Identity 連携（鍵なし）
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.MITANA_WORKLOAD_IDENTITY_PROVIDER }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+      - name: GCS から取得
+        env:
+          BUCKET: ${{ vars.MITANA_PAGES_BUCKET }}
+        run: gcloud storage cp "gs://${BUCKET}/items.json" "${RUNNER_TEMP}/mitana.json"
+
+      - name: 形式を確かめる
+        run: |
+          jq -e '.version == 1 and (.items | type == "array")' "${RUNNER_TEMP}/mitana.json" > /dev/null
+
+      # exported_at だけが違うときは置き換えない（毎日コミットが増えないように）
+      - name: 中身が変わったときだけ置き換える
+        run: |
+          mkdir -p docs/data
+          if [ -f docs/data/mitana.json ] && cmp -s <(jq -S 'del(.exported_at)' docs/data/mitana.json) <(jq -S 'del(.exported_at)' "${RUNNER_TEMP}/mitana.json"); then
+            echo "変更なし"
+            exit 0
+          fi
+          cp "${RUNNER_TEMP}/mitana.json" docs/data/mitana.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/mitana.json
+          git commit -m "mitana.json を更新"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

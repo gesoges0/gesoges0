@@ -36,6 +36,19 @@ README にはほかに、ページの「グラフ」と同じ 4 つ（毎日の�
 
 リポジトリの Variables に `GCP_WORKLOAD_IDENTITY_PROVIDER` と `KINTORE_PAGES_BUCKET`（`gs://` なし）を登録し、Settings → Pages を「Deploy from a branch」・`main`・`/docs` にします。
 
+## MITANA の作品一覧
+
+観た作品を記録するサービス MITANA の作品一覧を、`docs/data/mitana.json` として取り込みます。
+
+1. 毎日 5:00 JST に MITANA の Cloud Run Job が、作品一覧 `items.json` を GCS のバケットに書き出す
+2. 毎日 5:36 JST に `.github/workflows/mitana-fetch.yml` がそれを取得し、`docs/data/mitana.json` としてコミットする
+   - GCP への認証は kintore と同じく Workload Identity 連携（鍵なし）。GCP 側の条件はこの workflow のパスと main ブランチに固定していて、読めるのは `items.json` だけ
+   - 中身が `exported_at` 以外変わっていなければコミットしない
+
+`mitana.json` に入るのは、作品のタイトル・シリーズ・ジャンル・観た日とサービス・観る予定のサービス・評価・作品のリンク・登録日時だけです。コメント、アカウント情報、ID は入りません。
+
+リポジトリの Variables に `MITANA_WORKLOAD_IDENTITY_PROVIDER` と `MITANA_PAGES_BUCKET`（`gs://` なし）を登録します。
+
 ## 手元で見る・テスト
 
 ```sh
