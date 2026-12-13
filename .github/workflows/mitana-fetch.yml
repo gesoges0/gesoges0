@@ -1,4 +1,4 @@
-name: mitana.json を取得
+name: mitana.json を取得して README を更新
 
 on:
   schedule:
@@ -44,12 +44,23 @@ jobs:
           mkdir -p docs/data
           if [ -f docs/data/mitana.json ] && cmp -s <(jq -S 'del(.exported_at)' docs/data/mitana.json) <(jq -S 'del(.exported_at)' "${RUNNER_TEMP}/mitana.json"); then
             echo "変更なし"
+          else
+            cp "${RUNNER_TEMP}/mitana.json" docs/data/mitana.json
+          fi
+
+      # 「今週」は日付とともに進むので、データが変わらなくても毎日作り直す
+      - name: README の今週観た作品を作る
+        run: node scripts/mitana-week.mjs
+
+      - name: コミットして push
+        run: |
+          if [ -z "$(git status --porcelain -- docs/data/mitana.json README.md)" ]; then
+            echo "変更なし"
             exit 0
           fi
-          cp "${RUNNER_TEMP}/mitana.json" docs/data/mitana.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/mitana.json
-          git commit -m "mitana.json を更新"
+          git add docs/data/mitana.json README.md
+          git commit -m "mitana.json と README の今週観た作品を更新"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

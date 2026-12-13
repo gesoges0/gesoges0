@@ -1,0 +1,61 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const load = import('../scripts/mitana-week.mjs');
+
+const item = (title, viewings, extra = {}) => ({
+  title, series: '', genre_label: '映画', rating: null, url: null,
+  viewings: viewings.map(([watched_on, service_name]) => ({ watched_on, service: 'x', service_name })),
+  ...extra
+});
+
+// 2026-12-16 は水曜。その週は月曜 12/14 から
+const TODAY = '2026-12-16';
+
+test('週は月曜はじまりで、今日までの視聴を新しい順に並べる', async () => {
+  const { weekViewings, weekStart } = await load;
+  assert.equal(weekStart(TODAY), '2026-12-14');
+  assert.equal(weekStart('2026-12-14'), '2026-12-14');
+  assert.equal(weekStart('2026-12-20'), '2026-12-14');
+  const items = [
+    item('先週', [['2026-12-13', 'Netflix']]),
+    item('月曜', [['2026-12-14', 'Netflix']]),
+    item('今日', [['2026-12-16', 'Hulu']]),
+    item('未来', [['2026-12-17', 'Hulu']]),
+    item('観たい', [])
+  ];
+  assert.deepEqual(weekViewings(items, TODAY).map((r) => r.item.title), ['今日', '月曜']);
+});
+
+test('同じ週に 2 回観た作品は 2 行になり、行にはシリーズ・ジャンル・サービス・評価が出る', async () => {
+  const { renderSection } = await load;
+  const items = [item('逆襲のシャア', [['2026-12-14', 'Netflix'], ['2026-12-16', 'dアニメストア']], {
+    series: '機動戦士ガンダム', genre_label: 'アニメ', rating: 5, url: 'https://example.com/char'
+  })];
+  assert.equal(renderSection(items, TODAY), [
+    '### 🎬 今週観た作品（12/14（月）〜12/16（水））',
+    '',
+    '- 12/16（水） **[逆襲のシャア](https://example.com/char)** 機動戦士ガンダム · アニメ · dアニメストア · ★★★★★',
+    '- 12/14（月） **[逆襲のシャア](https://example.com/char)** 機動戦士ガンダム · アニメ · Netflix · ★★★★★'
+  ].join('\n'));
+});
+
+test('観ていない週は「まだありません」と出す', async () => {
+  const { renderSection } = await load;
+  assert.match(renderSection([], TODAY), /今週はまだありません。$/);
+});
+
+test('タイトルの Markdown 記号と URL の括弧をエスケープする', async () => {
+  const { renderSection } = await load;
+  const out = renderSection([item('[推しの子] *特別編*', [['2026-12-15', 'ABEMA']], { url: 'https://example.com/a_(b)' })], TODAY);
+  assert.ok(out.includes('**[\\[推しの子\\] \\*特別編\\*](https://example.com/a_%28b%29)**'));
+});
+
+test('README の目印の間だけを書き換え、目印がなければ止まる', async () => {
+  const { replaceSection, START, END } = await load;
+  const readme = `前\n${START}\n古い\n${END}\n後\n`;
+  assert.equal(replaceSection(readme, '新しい'), `前\n${START}\n新しい\n${END}\n後\n`);
+  assert.equal(replaceSection(replaceSection(readme, '新しい'), '新しい'), `前\n${START}\n新しい\n${END}\n後\n`);
+  assert.throws(() => replaceSection('目印なし', 'x'));
+});
