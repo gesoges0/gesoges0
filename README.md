@@ -12,15 +12,15 @@
 <!-- kintore-favorites:start -->
 ### 🏋️ よくやる種目
 
-2025/08/19 からの記録で、セット数の多い順（かっこ内はセット数）
+2025/08/19 からの記録で、合計レップ数の多い順（かっこ内はレップ数）
 
 | 部位 | 1位 | 2位 | 3位 |
 | --- | --- | --- | --- |
-| 胸 | Smith Incline Bench Press (598) | Bench Press (458) | Iso-Lateral Incline Chest Press (296) |
-| 背中 | Lat Pulldown（MAG Grip） (587) | Pulley Rowing (268) | Barbell Bent Over Row (268) |
-| 肩 | Rear Deltoid (294) | Machine Lateral Raise (127) | Iso Lateral Shoulder Press (124) |
-| 腕 | EZ Bar Lying Extension (488) | Dumbbell Incline Curl (149) | Cable Pushdown (84) |
-| 脚 | Hack Squat (147) | Incline Leg Press (79) | Belt Squat (76) |
+| 胸 | Smith Incline Bench Press (4,246) | Bench Press (3,915) | Iso-Lateral Incline Chest Press (2,298) |
+| 背中 | Lat Pulldown（MAG Grip） (4,997) | Barbell Bent Over Row (2,930) | Pulley Rowing (2,587) |
+| 肩 | Rear Deltoid (2,550) | Machine Side Raise (1,308) | Machine Lateral Raise (1,213) |
+| 腕 | EZ Bar Lying Extension (3,517) | Dumbbell Incline Curl (1,105) | Cable Pushdown (660) |
+| 脚 | Outer Thigh (1,135) | Hack Squat (1,026) | Incline Leg Press (638) |
 <!-- kintore-favorites:end -->
 
 <!-- mitana:start -->
