@@ -1,7 +1,121 @@
 {
   "version": 1,
-  "exported_at": "2026-12-13T20:00:12.312631+00:00",
+  "exported_at": "2026-12-14T20:00:25.930750+00:00",
   "items": [
+    {
+      "title": "長崎　８月のバスターミナルで",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-15",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 2,
+      "url": "https://www.nhk-ondemand.jp/goods/G2025150187SA000/?spg=P201200092800000",
+      "created_at": "2026-12-14T15:00:20.208836+00:00"
+    },
+    {
+      "title": "県境のドライブイン　秋田へ岩手へ",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 3,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026156212SA000/?spg=P201200092800000",
+      "created_at": "2026-12-14T14:59:17.335205+00:00"
+    },
+    {
+      "title": "香川　謎の“古代サウナ”　灼（しゃく）熱の向こうに",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 5,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026159155SA000/?spg=P201200092800000",
+      "created_at": "2026-12-14T14:58:25.990240+00:00"
+    },
+    {
+      "title": "名古屋　オールナイト喫茶　今夜は語り明かそう",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 2,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026158702SA000/?spg=P201200092800000",
+      "created_at": "2026-12-14T14:58:00.085553+00:00"
+    },
+    {
+      "title": "山口・文房具店　紙とペンと幸せと",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 2,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026161302SA000/?spg=P201200092800000",
+      "created_at": "2026-12-14T14:57:16.575337+00:00"
+    },
+    {
+      "title": "東京・多摩ニュータウン　移ろいゆく団地で",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 4,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026162132SA000/?spg=P201200092800000",
+      "created_at": "2026-12-14T14:56:35.586882+00:00"
+    },
     {
       "title": "136. ウォール街 10月の悪夢 2人のカリスマ",
       "series": "映像の世紀バタフライエフェクト",
@@ -17,9 +131,47 @@
       ],
       "planned_service": null,
       "planned_service_name": null,
-      "rating": null,
-      "url": "https://watch.amazon.co.jp/detail?gti=amzn1.dv.gti.4f2514be-5c3b-4184-accf-e1ac52478dd6&ref_=atv_dp_share_seas&r=web",
+      "rating": 5,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026161219SA000/?spg=P202100268200000",
       "created_at": "2026-12-13T19:17:34.644944+00:00"
+    },
+    {
+      "title": "110. ロシア革命　世界を覆ったユートピア幻想",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 5,
+      "url": "https://www.nhk-ondemand.jp/goods/G2025150894SA000/",
+      "created_at": "2026-12-13T17:56:50.300425+00:00"
+    },
+    {
+      "title": "139. 中国人民解放軍",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-14",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 5,
+      "url": "https://www.nhk-ondemand.jp/goods/G2026162028SA000/?spg=P202100268200000",
+      "created_at": "2026-12-13T17:56:23.299606+00:00"
     },
     {
       "title": "43. 連続怪死！エンジェルメーカー事件～妻たちが死神になった村～",
@@ -98,42 +250,186 @@
       "created_at": "2026-12-13T17:55:52.056944+00:00"
     },
     {
-      "title": "139. 中国人民解放軍",
+      "title": "毛沢東　革命と独裁",
       "series": "映像の世紀バタフライエフェクト",
       "genre": "documentary",
       "genre_label": "ドキュメンタリー",
-      "status": "watched",
-      "viewings": [
-        {
-          "watched_on": "2026-12-14",
-          "service": "nhk_on_demand",
-          "service_name": "NHKオンデマンド"
-        }
-      ],
+      "status": "want",
+      "viewings": [],
       "planned_service": null,
       "planned_service_name": null,
-      "rating": 5,
-      "url": "https://www.primevideo.com/-/ja/detail/0JUAFPKUMLY9S96IZ1YB2FEYMU",
-      "created_at": "2026-12-13T17:56:23.299606+00:00"
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2024142692SA000/",
+      "created_at": "2026-12-14T18:14:35.974874+00:00"
     },
     {
-      "title": "110. ロシア革命　世界を覆ったユートピア幻想",
+      "title": "映像プロパガンダ戦　嘘（うそ）と嘘（うそ）の激突",
       "series": "映像の世紀バタフライエフェクト",
       "genre": "documentary",
       "genre_label": "ドキュメンタリー",
-      "status": "watched",
-      "viewings": [
-        {
-          "watched_on": "2026-12-14",
-          "service": "nhk_on_demand",
-          "service_name": "NHKオンデマンド"
-        }
-      ],
+      "status": "want",
+      "viewings": [],
       "planned_service": null,
       "planned_service_name": null,
-      "rating": 5,
-      "url": "https://www.nhk-ondemand.jp/goods/G2025150894SA000/",
-      "created_at": "2026-12-13T17:56:50.300425+00:00"
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2022122377SA000/",
+      "created_at": "2026-12-14T18:14:29.949091+00:00"
+    },
+    {
+      "title": "大恐慌　欲望と破滅の１９２９年",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2022123079SA000/",
+      "created_at": "2026-12-14T18:14:20.707541+00:00"
+    },
+    {
+      "title": "ロシア　暗殺と粛清",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2024136896SA000/",
+      "created_at": "2026-12-14T18:14:12.542398+00:00"
+    },
+    {
+      "title": "カラシニコフ銃１億丁　史上最悪の殺人兵器",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2024138053SA000/",
+      "created_at": "2026-12-14T18:13:44.451973+00:00"
+    },
+    {
+      "title": "アインシュタイン　科学者たちの罪と勇気",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2022119556SA000/",
+      "created_at": "2026-12-14T18:13:36.782906+00:00"
+    },
+    {
+      "title": "ＣＩＡ　世界を変えた秘密工作",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2024134258SA000/",
+      "created_at": "2026-12-14T18:13:20.029770+00:00"
+    },
+    {
+      "title": "恐山　死者たちの場所",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2014057566SA000/",
+      "created_at": "2026-12-14T18:12:40.792389+00:00"
+    },
+    {
+      "title": "山奥の不夜城レストラン",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2017080837SA000/",
+      "created_at": "2026-12-14T18:12:24.203727+00:00"
+    },
+    {
+      "title": "山口・防府天満宮　人形にさよならを",
+      "series": "ドキュメント７２時間",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2023127192SA000/",
+      "created_at": "2026-12-14T18:12:18.019096+00:00"
+    },
+    {
+      "title": "（２）大量殺戮の完成　～塹壕の兵士たちはすさまじい兵器の出現を見た～",
+      "series": "カラーでよみがえる映像の世紀",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2025144613SA000/",
+      "created_at": "2026-12-14T18:11:46.852788+00:00"
+    },
+    {
+      "title": "第７集「勝者の世界分割　東西の冷戦はヤルタ会談から始まった」",
+      "series": "「映像の世紀」デジタルリマスター版",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2015064814SA000/",
+      "created_at": "2026-12-14T18:11:35.706930+00:00"
+    },
+    {
+      "title": "第４集「ヒトラーの野望　人々は民族の復興を掲げたナチス・ドイツに未来を託した」",
+      "series": "「映像の世紀」デジタルリマスター版",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2015064811SA000/",
+      "created_at": "2026-12-14T18:11:27.270816+00:00"
+    },
+    {
+      "title": "第２集「大量殺戮（りく）の完成　塹壕（ざんごう）の兵士たちは凄（すさ）まじい兵器の出現を見た」",
+      "series": "「映像の世紀」デジタルリマスター版",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "want",
+      "viewings": [],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2015064809SA000/",
+      "created_at": "2026-12-14T18:11:17.249770+00:00"
     }
   ]
 }
