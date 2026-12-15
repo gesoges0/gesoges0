@@ -77,20 +77,22 @@ test('README の今週観た作品の下に、すべての視聴の件数付き�
   assert.ok(renderSection(items, TODAY).endsWith(`今週はまだありません。\n\n[これまでに観た作品すべて（2 件）](${ARCHIVE_URL})`));
 });
 
-test('一覧は年付きの日付で、すべての視聴を新しい順に並べる', async () => {
+test('一覧は年付きの日付で、すべての視聴を星の多い順（同じ星なら新しい順、評価なしは最後）に並べる', async () => {
   const { renderArchive } = await import('../scripts/mitana-archive.mjs');
   const items = [
     item('B', [['2025-12-31', 'Netflix'], ['2026-12-16', 'Hulu']], { rating: 3 }),
     item('A', [['2026-12-16', 'Netflix']]),
+    item('C', [['2026-01-01', 'Hulu']], { rating: 5 }),
     item('観たい', [])
   ];
   const out = renderArchive(items);
-  assert.match(out, /（2 作品・3 件、新しい順）/);
+  assert.match(out, /（3 作品・4 件、評価の高い順。同じ評価なら新しい順）/);
   const rows = out.split('\n').filter((l) => /^\| \d{4}\//.test(l));
   assert.deepEqual(rows, [
-    '| 2026/12/16（水） | A |  | 映画 | Netflix |  |',
+    '| 2026/1/1（木） | C |  | 映画 | Hulu | ★★★★★ |',
     '| 2026/12/16（水） | B |  | 映画 | Hulu | ★★★ |',
-    '| 2025/12/31（水） | B |  | 映画 | Netflix | ★★★ |'
+    '| 2025/12/31（水） | B |  | 映画 | Netflix | ★★★ |',
+    '| 2026/12/16（水） | A |  | 映画 | Netflix |  |'
   ]);
   assert.match(renderArchive([]), /まだありません。\n$/);
 });
