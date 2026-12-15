@@ -17,15 +17,15 @@ export function weekStart(today) {
   return toDate(ms - new Date(ms).getUTCDay() * DAY_MS);
 }
 
+// すべての視聴を新しい順に。同じ作品を 2 回観たら 2 行
+export function allViewings(items) {
+  const rows = items.flatMap((item) => item.viewings.map((v) => ({ item, date: v.watched_on, service: v.service_name })));
+  return rows.sort((a, b) => b.date.localeCompare(a.date) || a.item.title.localeCompare(b.item.title, 'ja'));
+}
+
 export function weekViewings(items, today) {
   const from = weekStart(today);
-  const rows = [];
-  for (const item of items) {
-    for (const v of item.viewings) {
-      if (v.watched_on >= from && v.watched_on <= today) rows.push({ item, date: v.watched_on, service: v.service_name });
-    }
-  }
-  return rows.sort((a, b) => b.date.localeCompare(a.date) || a.item.title.localeCompare(b.item.title, 'ja'));
+  return allViewings(items).filter((r) => r.date >= from && r.date <= today);
 }
 
 const escapeText = (s) => s.replace(/[\\`*_[\]<>|#]/g, (c) => `\\${c}`);
@@ -36,10 +36,15 @@ function label(date) {
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${WEEKDAYS[d.getUTCDay()]}）`;
 }
 
-function row({ item, date, service }) {
+// 年をまたぐ一覧用
+export function fullLabel(date) {
+  return `${date.slice(0, 4)}/${label(date)}`;
+}
+
+export function row({ item, date, service }, dateLabel = label) {
   const title = escapeText(item.title);
   const cells = [
-    label(date),
+    dateLabel(date),
     item.url ? `[${title}](${escapeUrl(item.url)})` : title,
     escapeText(item.series),
     item.genre_label,
@@ -49,13 +54,17 @@ function row({ item, date, service }) {
   return `| ${cells.join(' | ')} |`;
 }
 
-const TABLE_HEAD = '| 観た日 | タイトル | シリーズ | ジャンル | サービス | 評価 |\n| --- | --- | --- | --- | --- | --- |';
+export const TABLE_HEAD = '| 観た日 | タイトル | シリーズ | ジャンル | サービス | 評価 |\n| --- | --- | --- | --- | --- | --- |';
+
+export const ARCHIVE_URL = 'https://github.com/gesoges0/gesoges0/blob/main/archive/mitana.md';
 
 export function renderSection(items, today) {
   const rows = weekViewings(items, today);
   const heading = `### 🎬 今週観た作品（${label(weekStart(today))}〜${label(today)}）`;
-  const body = rows.length ? [TABLE_HEAD, ...rows.map(row)].join('\n') : '今週はまだありません。';
-  return `${heading}\n\n${body}`;
+  const body = rows.length ? [TABLE_HEAD, ...rows.map((r) => row(r))].join('\n') : '今週はまだありません。';
+  // プロフィールの README では相対リンクがリポジトリを指さないので、絶対 URL にする
+  const link = `[これまでに観た作品すべて（${allViewings(items).length} 件）](${ARCHIVE_URL})`;
+  return `${heading}\n\n${body}\n\n${link}`;
 }
 
 export function replaceSection(readme, section) {

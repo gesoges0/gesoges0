@@ -42,4 +42,6 @@
 | 12/14（月） | [山口・文房具店　紙とペンと幸せと](https://www.nhk-ondemand.jp/goods/G2026161302SA000/?spg=P201200092800000) | ドキュメント７２時間 | ドキュメンタリー | NHKオンデマンド | ★★ |
 | 12/14（月） | [東京・多摩ニュータウン　移ろいゆく団地で](https://www.nhk-ondemand.jp/goods/G2026162132SA000/?spg=P201200092800000) | ドキュメント７２時間 | ドキュメンタリー | NHKオンデマンド | ★★★★ |
 | 12/14（月） | [名古屋　オールナイト喫茶　今夜は語り明かそう](https://www.nhk-ondemand.jp/goods/G2026158702SA000/?spg=P201200092800000) | ドキュメント７２時間 | ドキュメンタリー | NHKオンデマンド | ★★ |
+
+[これまでに観た作品すべて（13 件）](https://github.com/gesoges0/gesoges0/blob/main/archive/mitana.md)
 <!-- mitana:end -->
