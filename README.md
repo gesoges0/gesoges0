@@ -19,8 +19,7 @@
 | 胸 | Smith Incline Bench Press (109) | Bench Press (72) | Pec Fly (57) |
 | 背中 | Lat Pulldown（MAG Grip） (83) | Pulley Rowing (59) | Barbell Bent Over Row (55) |
 | 肩 | Rear Deltoid (63) | Machine Lateral Raise (30) | Iso Lateral Shoulder Press (29) |
-| 腕（三頭） | EZ Bar Lying Extension (78) | Cable Pushdown (19) | — |
-| 腕（二頭） | Dumbbell Incline Curl (30) | Cable Arm Curl (4) | — |
+| 腕 | EZ Bar Lying Extension (78) | Dumbbell Incline Curl (30) | Cable Pushdown (19) |
 | 脚 | Hack Squat (31) | Incline Leg Press (18) | Outer Thigh (18) |
 <!-- kintore-favorites:end -->
 
