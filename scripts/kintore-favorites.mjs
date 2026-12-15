@@ -1,5 +1,5 @@
-// docs/data/kintore.json から、部位ごとに「よくやる種目」（やった日数の多い順に 3 つ）を Markdown の表にして、README.md の目印の間を書き換える。
-// 期間は記録の最初から全部。同じ日に同じ種目を 2 回記録しても 1 日と数え、日数が同じならセット数の多いほうを上にする。
+// docs/data/kintore.json から、部位ごとに「よくやる種目」（セット数の多い順に 3 つ）を Markdown の表にして、README.md の目印の間を書き換える。
+// 期間は記録の最初から全部。セット数が同じなら、やった日数（同じ日に 2 回記録しても 1 日）の多いほうを上にする。
 // 使い方: node scripts/kintore-favorites.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +24,7 @@ export function favorites(days) {
       stats.set(key, s);
     }
   }
-  const ranked = [...stats.values()].sort((a, b) => b.days - a.days || b.sets - a.sets || a.exercise.localeCompare(b.exercise));
+  const ranked = [...stats.values()].sort((a, b) => b.sets - a.sets || b.days - a.days || a.exercise.localeCompare(b.exercise));
   return new Map(ROWS.map(([name, parts]) => [name, ranked.filter((s) => parts.includes(s.part)).slice(0, TOP)]));
 }
 
@@ -35,12 +35,12 @@ export function renderSection(days) {
   const head = ['部位', ...Array.from({ length: TOP }, (_, i) => `${i + 1}位`)];
   const lines = [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`];
   for (const [name] of ROWS) {
-    const cells = top.get(name).map((s) => `${escapeText(s.exercise)} (${s.days})`);
+    const cells = top.get(name).map((s) => `${escapeText(s.exercise)} (${s.sets})`);
     while (cells.length < TOP) cells.push('—');
     lines.push(`| ${name} | ${cells.join(' | ')} |`);
   }
   const since = days[0]?.date;
-  const note = since ? `${since.replaceAll('-', '/')} からの記録で、やった日数の多い順（かっこ内はやった日数）` : 'まだ記録がありません';
+  const note = since ? `${since.replaceAll('-', '/')} からの記録で、セット数の多い順（かっこ内はセット数）` : 'まだ記録がありません';
   return `### 🏋️ よくやる種目\n\n${note}\n\n${lines.join('\n')}`;
 }
 
