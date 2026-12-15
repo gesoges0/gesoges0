@@ -25,7 +25,7 @@ test('表は決まった部位の順で、足りない枠は — 、種目名の
   const md = renderSection([day('2026-01-01', [rec('三頭', 'Push|down'), rec('腹', 'Crunch')])]);
   const rows = md.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| 部位') && !l.startsWith('| ---'));
   assert.deepEqual(rows.map((l) => l.split(' | ')[0].slice(2)), ['胸', '背中', '肩', '腕（三頭）', '腕（二頭）', '脚']);
-  assert.match(md, /\| 腕（三頭） \| Push\\\|down 1日 \| — \| — \|/);
+  assert.match(md, /\| 腕（三頭） \| Push\\\|down \(1\) \| — \| — \|/);
   assert.doesNotMatch(md, /Crunch/);
   assert.match(md, /2026\/01\/01 からの記録/);
 });

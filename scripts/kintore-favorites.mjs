@@ -35,12 +35,12 @@ export function renderSection(days) {
   const head = ['部位', ...Array.from({ length: TOP }, (_, i) => `${i + 1}位`)];
   const lines = [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`];
   for (const [part, name] of ROWS) {
-    const cells = top.get(part).map((s) => `${escapeText(s.exercise)} ${s.days}日`);
+    const cells = top.get(part).map((s) => `${escapeText(s.exercise)} (${s.days})`);
     while (cells.length < TOP) cells.push('—');
     lines.push(`| ${name} | ${cells.join(' | ')} |`);
   }
   const since = days[0]?.date;
-  const note = since ? `${since.replaceAll('-', '/')} からの記録で、やった日数の多い順` : 'まだ記録がありません';
+  const note = since ? `${since.replaceAll('-', '/')} からの記録で、やった日数の多い順（かっこ内はやった日数）` : 'まだ記録がありません';
   return `### 🏋️ よくやる種目\n\n${note}\n\n${lines.join('\n')}`;
 }
 
