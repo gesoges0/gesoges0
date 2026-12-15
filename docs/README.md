@@ -26,6 +26,8 @@
 
 README にはほかに、ページの「グラフ」と同じ 4 つ（毎日のセット数の合計・部位ごとの毎日の積み上げ（総ボリューム）・部位ごとのセット数・部位ごとの総ボリューム）を貼っています。`scripts/kintore-charts.mjs` が `docs/kintore-daily-sets-*.svg`・`docs/kintore-part-stack-*.svg`・`docs/kintore-part-sets-*.svg`・`docs/kintore-part-volume-*.svg` を作ります。期間は草と同じ過去1年（日本時間の今日までの 365 日）で、数え方と色はページと同じです。草と同じく毎日作り直します。手元では `node scripts/kintore-charts.mjs [--end YYYY-MM-DD]` です。
 
+README の画像の下には「よくやる種目」として、胸・背中・肩・腕（三頭・二頭）・脚それぞれで、やった日数の多い種目を 3 つずつ表にしています（記録の最初から全部。同じ日に何度記録しても 1 日、日数が同じならセット数の多い順。3 つに満たない部位は「—」）。`scripts/kintore-favorites.mjs` が README の `<!-- kintore-favorites:start -->` と `<!-- kintore-favorites:end -->` の間を書き換え、`kintore-fetch.yml` が毎日作り直します。
+
 どの画像もライト用（`-light.svg`）とダーク用（`-dark.svg`）の 2 枚を作り、README では `<picture>` の `prefers-color-scheme` で出し分けます。GitHub はこれを閲覧者の GitHub のテーマ設定に合わせて切り替えます（SVG の中の `@media` だと OS の設定に従ってしまい、GitHub だけダークにしたときにずれるため）。
 
 ## 公開しないもの
