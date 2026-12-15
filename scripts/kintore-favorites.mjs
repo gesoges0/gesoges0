@@ -8,8 +8,8 @@ export const START = '<!-- kintore-favorites:start -->';
 export const END = '<!-- kintore-favorites:end -->';
 export const TOP = 3;
 
-// README に出す部位と、表での呼び名
-export const ROWS = [['胸', '胸'], ['背中', '背中'], ['肩', '肩'], ['三頭', '腕（三頭）'], ['二頭', '腕（二頭）'], ['脚', '脚']];
+// README の表の行と、そこにまとめる kintore.json の部位（腕は三頭と二頭をまとめて順位を付ける）
+export const ROWS = [['胸', ['胸']], ['背中', ['背中']], ['肩', ['肩']], ['腕', ['三頭', '二頭']], ['脚', ['脚']]];
 
 export function favorites(days) {
   const stats = new Map(); // `${part}\t${exercise}` → { part, exercise, days, sets }
@@ -25,7 +25,7 @@ export function favorites(days) {
     }
   }
   const ranked = [...stats.values()].sort((a, b) => b.days - a.days || b.sets - a.sets || a.exercise.localeCompare(b.exercise));
-  return new Map(ROWS.map(([part]) => [part, ranked.filter((s) => s.part === part).slice(0, TOP)]));
+  return new Map(ROWS.map(([name, parts]) => [name, ranked.filter((s) => parts.includes(s.part)).slice(0, TOP)]));
 }
 
 const escapeText = (s) => s.replace(/[\\`*_[\]<>|#]/g, (c) => `\\${c}`);
@@ -34,13 +34,13 @@ export function renderSection(days) {
   const top = favorites(days);
   const head = ['部位', ...Array.from({ length: TOP }, (_, i) => `${i + 1}位`)];
   const lines = [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`];
-  for (const [part, name] of ROWS) {
-    const cells = top.get(part).map((s) => `${escapeText(s.exercise)} ${s.days}日`);
+  for (const [name] of ROWS) {
+    const cells = top.get(name).map((s) => `${escapeText(s.exercise)} (${s.days})`);
     while (cells.length < TOP) cells.push('—');
     lines.push(`| ${name} | ${cells.join(' | ')} |`);
   }
   const since = days[0]?.date;
-  const note = since ? `${since.replaceAll('-', '/')} からの記録で、やった日数の多い順` : 'まだ記録がありません';
+  const note = since ? `${since.replaceAll('-', '/')} からの記録で、やった日数の多い順（かっこ内はやった日数）` : 'まだ記録がありません';
   return `### 🏋️ よくやる種目\n\n${note}\n\n${lines.join('\n')}`;
 }
 
