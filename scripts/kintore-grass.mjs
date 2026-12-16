@@ -125,7 +125,7 @@ function monthLabels(weeks) {
 }
 
 // 草ごとに変えるのは、見出し・色・マスの説明だけ。色は .l0〜.l4 の fill を BASE_STYLE / BASE_DARK_STYLE のあとに足す
-export const KINTORE = { title: '筋トレの草', light: STYLE, dark: STYLE + DARK_STYLE, cellTitle };
+export const KINTORE = { title: '筋トレの草（自作筋トレアプリと連携）', light: STYLE, dark: STYLE + DARK_STYLE, cellTitle };
 export const grassStyle = (palette) => ({ light: BASE_STYLE + palette.light, dark: BASE_STYLE + BASE_DARK_STYLE + palette.dark });
 
 // 同じ cells と endDate からは常に同じ文字列を返す（日時や乱数を使わない）

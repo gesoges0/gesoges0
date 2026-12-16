@@ -33,13 +33,13 @@ test('並びは筋トレの草と同じ 53 週・日曜はじまりで、endDate
   assert.equal(weeks.flat().filter((c) => c.level > 0).length, 0);
 });
 
-test('SVG は見出しが「睡眠の草」で、青の段階を使い、マスの説明は睡眠時間だけ', async () => {
+test('SVG は見出しが「睡眠の草（Fitbit Airと連携）」で、青の段階を使い、マスの説明は睡眠時間だけ', async () => {
   const { sleepCells, SLEEP } = await load;
   const { renderGrassSvg } = await import('../scripts/kintore-grass.mjs');
   const weeks = sleepCells([{ date: '2026-12-08', minutesAsleep: 345 }], END);
   for (const theme of ['light', 'dark']) {
     const svg = renderGrassSvg(weeks, { endDate: END, theme, kind: SLEEP });
-    assert.match(svg, /<text class="title" x="0" y="15">睡眠の草<\/text>/);
+    assert.match(svg, /<text class="title" x="0" y="15">睡眠の草（Fitbit Airと連携）<\/text>/);
     assert.match(svg, /過去1年で 1 日/);
     assert.match(svg, /<title>2026-12-08: 5時間45分<\/title>/);
     assert.match(svg, /<title>2026-12-07: 記録なし<\/title>/);
