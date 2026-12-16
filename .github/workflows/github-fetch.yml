@@ -1,0 +1,48 @@
+name: プロフィールの草を写して開発の草を更新
+
+on:
+  schedule:
+    # 毎時 0 分は GitHub のスケジュール実行が混み、捨てられることがあるのでずらす
+    - cron: "46 15 * * *" # 毎日 0:46 JST（前の日の分が出そろってから）
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fetch-github-json
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # 公開プロフィールの草をログインせずに読み、そのまま写す（件数と色の段階は GitHub が付けた値）
+      - name: プロフィールの草を取得
+        env:
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          curl -fsSL "https://github.com/users/${LOGIN}/contributions" -o "${RUNNER_TEMP}/contributions.html"
+          mkdir -p docs/data
+          node scripts/github-calendar.mjs "${RUNNER_TEMP}/contributions.html"
+
+      # 草は期間が日付とともに進むので、データが変わらなくても毎日作り直す
+      - name: README の開発の草を作る
+        run: node scripts/github-grass.mjs
+
+      - name: コミットして push
+        run: |
+          if [ -z "$(git status --porcelain -- docs/data/github.json 'docs/github-grass-*.svg')" ]; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/github.json 'docs/github-grass-*.svg'
+          git commit -m "github.json と README の開発の草を更新"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

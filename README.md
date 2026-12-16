@@ -1,5 +1,8 @@
 ### 生活ログ
 
+<!-- 開発の草（個人のリポジトリへの GitHub の草）。scripts/github-grass.mjs が毎日作り直す -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/github-grass-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/github-grass-light.svg" alt="開発の草"></picture></p>
+
 <!-- 睡眠の草。scripts/sleep-grass.mjs が毎日作り直す -->
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-light.svg" alt="睡眠の草"></picture></p>
 

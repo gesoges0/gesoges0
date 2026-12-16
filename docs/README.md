@@ -80,3 +80,12 @@ GitHub Pages は `max-age=600` で配信するので、`index.html` は `style.c
 - 毎日 11:00 JST に sleep-log の Cloud Run Job が `sleep.json` を GCS に書き出し、11:36 JST に `.github/workflows/sleep-fetch.yml` が取得してコミットします。GCP への認証は Workload Identity 連携（鍵なし）で、GCP 側の条件はこの workflow のパスと main ブランチに固定しています
 - 取得した JSON に `date` と `minutesAsleep` 以外の項目があれば、コミットせずに失敗します
 - 手元では `node scripts/sleep-grass.mjs [--end YYYY-MM-DD]`（省略時は日本時間の今日）で作れます
+
+## README の開発の草
+
+睡眠の草の上に `docs/github-grass-light.svg` / `docs/github-grass-dark.svg` を貼っています。公開プロフィールの GitHub の草を、筋トレ・睡眠の草と同じ形で描き直したものです。
+
+- 毎日 0:46 JST に `.github/workflows/github-fetch.yml` が、ログインせずに `https://github.com/users/gesoges0/contributions` を読みます。`scripts/github-calendar.mjs` が日ごとの件数と色の段階（GitHub が付けた `data-level`）を取り出して `docs/data/github.json`（`{"version": 1, "days": [{"date": "2026-12-16", "count": 45, "level": 3}]}`）にし、`scripts/github-grass.mjs` が草を作ります
+- 件数と色の段階はプロフィールの草とまったく同じです。プロフィールが非公開の貢献を件数として表示しているので、非公開リポジトリ（会社のものも含む）の分も件数だけ入ります。リポジトリ名や内容は入りません
+- ページの形が変わってマスを読めなくなったら、ワークフローは失敗してコミットしません
+- 手元では `node scripts/github-calendar.mjs <保存した HTML>` と `node scripts/github-grass.mjs [--end YYYY-MM-DD]` で作れます
