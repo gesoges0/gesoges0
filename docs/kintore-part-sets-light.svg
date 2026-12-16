@@ -14,24 +14,24 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 <text class="title" x="0" y="15">部位ごとのセット数（過去1年）</text>
 <text class="sub" x="0" y="33">2025/12/17〜2026/12/16 の合計</text>
 <text x="0" y="64">胸</text>
-<path class="s" d="M56,54H238Q242,54 242,58V64Q242,68 238,68H56Z"><title>胸: 1,268セット</title></path>
-<text class="value" x="334" y="65" text-anchor="end">1,268セット</text>
+<path class="s" d="M56,54H238Q242,54 242,58V64Q242,68 238,68H56Z"><title>胸: 1,292セット</title></path>
+<text class="value" x="334" y="65" text-anchor="end">1,292セット</text>
 <text x="0" y="88">背中</text>
-<path class="s" d="M56,78H215.6Q219.6,78 219.6,82V88Q219.6,92 215.6,92H56Z"><title>背中: 1,115セット</title></path>
-<text class="value" x="334" y="89" text-anchor="end">1,115セット</text>
+<path class="s" d="M56,78H214.2Q218.2,78 218.2,82V88Q218.2,92 214.2,92H56Z"><title>背中: 1,127セット</title></path>
+<text class="value" x="334" y="89" text-anchor="end">1,127セット</text>
 <text x="0" y="112">肩</text>
-<path class="s" d="M56,102H128Q132,102 132,106V112Q132,116 128,116H56Z"><title>肩: 518セット</title></path>
-<text class="value" x="334" y="113" text-anchor="end">518セット</text>
+<path class="s" d="M56,102H127.9Q131.9,102 131.9,106V112Q131.9,116 127.9,116H56Z"><title>肩: 527セット</title></path>
+<text class="value" x="334" y="113" text-anchor="end">527セット</text>
 <text x="0" y="136">三頭</text>
-<path class="s" d="M56,126H113Q117,126 117,130V136Q117,140 113,140H56Z"><title>三頭: 416セット</title></path>
+<path class="s" d="M56,126H111.9Q115.9,126 115.9,130V136Q115.9,140 111.9,140H56Z"><title>三頭: 416セット</title></path>
 <text class="value" x="334" y="137" text-anchor="end">416セット</text>
 <text x="0" y="160">脚</text>
-<path class="s" d="M56,150H103.6Q107.6,150 107.6,154V160Q107.6,164 103.6,164H56Z"><title>脚: 352セット</title></path>
+<path class="s" d="M56,150H102.7Q106.7,150 106.7,154V160Q106.7,164 102.7,164H56Z"><title>脚: 352セット</title></path>
 <text class="value" x="334" y="161" text-anchor="end">352セット</text>
 <text x="0" y="184">二頭</text>
-<path class="s" d="M56,174H75.9Q79.9,174 79.9,178V184Q79.9,188 75.9,188H56Z"><title>二頭: 163セット</title></path>
+<path class="s" d="M56,174H75.5Q79.5,174 79.5,178V184Q79.5,188 75.5,188H56Z"><title>二頭: 163セット</title></path>
 <text class="value" x="334" y="185" text-anchor="end">163セット</text>
 <text x="0" y="208">腹</text>
-<path class="s" d="M56,198H66.1Q70.1,198 70.1,202V208Q70.1,212 66.1,212H56Z"><title>腹: 96セット</title></path>
-<text class="value" x="334" y="209" text-anchor="end">96セット</text>
+<path class="s" d="M56,198H66.7Q70.7,198 70.7,202V208Q70.7,212 66.7,212H56Z"><title>腹: 102セット</title></path>
+<text class="value" x="334" y="209" text-anchor="end">102セット</text>
 </svg>
