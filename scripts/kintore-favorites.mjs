@@ -42,7 +42,7 @@ export function renderSection(days) {
   }
   const since = days[0]?.date;
   const note = since ? `${since.replaceAll('-', '/')} からの記録で、合計レップ数の多い順（かっこ内はレップ数）` : 'まだ記録がありません';
-  return `### 🏋️ よくやる種目\n\n${note}\n\n${lines.join('\n')}`;
+  return `#### 🏋️ よくやる種目\n\n${note}\n\n${lines.join('\n')}`;
 }
 
 export function replaceSection(readme, section) {
