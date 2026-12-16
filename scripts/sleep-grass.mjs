@@ -32,7 +32,7 @@ function cellTitle({ date, minutes }) {
 
 // 筋トレ（赤）・GitHub（緑）と見分けるため、青の段階にする。明るさの段は筋トレの赤にそろえている
 export const SLEEP = {
-  title: '睡眠の草',
+  title: '睡眠の草（Fitbit Airと連携）',
   cellTitle,
   ...grassStyle({
     light: '.l0 { fill: #ebedf0; } .l1 { fill: #9ec5f4; } .l2 { fill: #5b9be6; } .l3 { fill: #2e6cc0; } .l4 { fill: #173f7f; }\n',
