@@ -23,7 +23,7 @@ function activity(day) {
 // レベルは sets <= q1 → 1, <= q2 → 2, <= q3 → 3, それより多い → 4。比較は「以下」なので同じセット数の日は必ず同じレベル。
 // 件数が少なくて四分位が重なると上のレベルが空く（1 日だけ・全部同じセット数なら全部レベル 1）。
 // セット数 0 で有酸素がある日はレベル 1、記録がない日はレベル 0。
-function quartiles(counts) {
+export function quartiles(counts) {
   const sorted = [...counts].sort((a, b) => a - b);
   return [0.25, 0.5, 0.75].map((p) => sorted[Math.ceil(p * sorted.length) - 1]);
 }

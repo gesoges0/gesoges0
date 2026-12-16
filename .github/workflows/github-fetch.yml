@@ -1,0 +1,58 @@
+name: GitHub の草を取得して開発の草を更新
+
+on:
+  schedule:
+    # 毎時 0 分は GitHub のスケジュール実行が混み、捨てられることがあるのでずらす
+    - cron: "46 15 * * *" # 毎日 0:46 JST（前の日の分が出そろってから）
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fetch-github-json
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # プロフィールに出る草と同じ contribution calendar（非公開リポジトリの分は件数だけ入る）
+      - name: contribution calendar を取得
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -F login="${LOGIN}" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar { weeks { contributionDays { date contributionCount } } }
+                }
+              }
+            }' > "${RUNNER_TEMP}/calendar.json"
+          mkdir -p docs/data
+          jq '{version: 1, days: [.data.user.contributionsCollection.contributionCalendar.weeks[].contributionDays[] | {date, count: .contributionCount}]}' \
+            "${RUNNER_TEMP}/calendar.json" > docs/data/github.json
+          jq -e '.days | length > 300' docs/data/github.json > /dev/null
+
+      # 草は期間が日付とともに進むので、データが変わらなくても毎日作り直す
+      - name: README の開発の草を作る
+        run: node scripts/github-grass.mjs
+
+      - name: コミットして push
+        run: |
+          if [ -z "$(git status --porcelain -- docs/data/github.json 'docs/github-grass-*.svg')" ]; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/github.json 'docs/github-grass-*.svg'
+          git commit -m "github.json と README の開発の草を更新"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -80,3 +80,13 @@ GitHub Pages は `max-age=600` で配信するので、`index.html` は `style.c
 - 毎日 11:00 JST に sleep-log の Cloud Run Job が `sleep.json` を GCS に書き出し、11:36 JST に `.github/workflows/sleep-fetch.yml` が取得してコミットします。GCP への認証は Workload Identity 連携（鍵なし）で、GCP 側の条件はこの workflow のパスと main ブランチに固定しています
 - 取得した JSON に `date` と `minutesAsleep` 以外の項目があれば、コミットせずに失敗します
 - 手元では `node scripts/sleep-grass.mjs [--end YYYY-MM-DD]`（省略時は日本時間の今日）で作れます
+
+## README の開発の草
+
+睡眠の草の上に `docs/github-grass-light.svg` / `docs/github-grass-dark.svg` を貼っています。プロフィールに出る GitHub の草（contribution calendar）を、筋トレ・睡眠の草と同じ形で描き直したものです。`scripts/github-grass.mjs` が `docs/data/github.json` から作ります。
+
+- gesoges0 は Organization に入っていないので、草は個人のリポジトリへの貢献です。非公開リポジトリの分は、日ごとの件数だけが入ります（どのリポジトリかは API が返しません）
+- 色の濃さは GitHub の草と同じく、件数が 1 以上の日の件数を過去 1 年の四分位で 4 段階に分けたものです。色も GitHub の緑です
+- 毎日 0:46 JST に `.github/workflows/github-fetch.yml` が GitHub の GraphQL API から取得し、`docs/data/github.json`（`{"version": 1, "days": [{"date": "2026-12-16", "count": 45}]}`）と草を作り直してコミットします
+- 手元では `node scripts/github-grass.mjs [--end YYYY-MM-DD]`（省略時は日本時間の今日）で作れます
+
