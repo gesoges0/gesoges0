@@ -1,4 +1,4 @@
-name: GitHub の草を取得して開発の草を更新
+name: プロフィールの草を写して開発の草を更新
 
 on:
   schedule:
@@ -21,24 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # プロフィールに出る草と同じ contribution calendar（非公開リポジトリの分は件数だけ入る）
-      - name: contribution calendar を取得
+      # 公開プロフィールの草をログインせずに読み、そのまま写す（件数と色の段階は GitHub が付けた値）
+      - name: プロフィールの草を取得
         env:
-          GH_TOKEN: ${{ github.token }}
           LOGIN: ${{ github.repository_owner }}
         run: |
-          gh api graphql -F login="${LOGIN}" -f query='
-            query($login: String!) {
-              user(login: $login) {
-                contributionsCollection {
-                  contributionCalendar { weeks { contributionDays { date contributionCount } } }
-                }
-              }
-            }' > "${RUNNER_TEMP}/calendar.json"
+          curl -fsSL "https://github.com/users/${LOGIN}/contributions" -o "${RUNNER_TEMP}/contributions.html"
           mkdir -p docs/data
-          jq '{version: 1, days: [.data.user.contributionsCollection.contributionCalendar.weeks[].contributionDays[] | {date, count: .contributionCount}]}' \
-            "${RUNNER_TEMP}/calendar.json" > docs/data/github.json
-          jq -e '.days | length > 300' docs/data/github.json > /dev/null
+          node scripts/github-calendar.mjs "${RUNNER_TEMP}/contributions.html"
 
       # 草は期間が日付とともに進むので、データが変わらなくても毎日作り直す
       - name: README の開発の草を作る
