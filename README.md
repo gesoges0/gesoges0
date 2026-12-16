@@ -1,5 +1,8 @@
 ### Hi there 👋
 
+<!-- 睡眠の草。scripts/sleep-grass.mjs が毎日作り直す -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-light.svg" alt="睡眠の草"></picture></p>
+
 <!-- 画像は GitHub のテーマ（ライト / ダーク）に合わせて出し分ける。scripts/kintore-grass.mjs と scripts/kintore-charts.mjs が毎日作り直す -->
 <p><a href="https://gesoges0.github.io/gesoges0/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-grass-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-grass-light.svg" alt="筋トレの草"></picture></a></p>
 
@@ -22,9 +25,6 @@
 | 腕 | EZ Bar Lying Extension (3,517) | Dumbbell Incline Curl (1,105) | Cable Pushdown (660) |
 | 脚 | Outer Thigh (1,135) | Hack Squat (1,026) | Incline Leg Press (638) |
 <!-- kintore-favorites:end -->
-
-<!-- 睡眠の草。scripts/sleep-grass.mjs が毎日作り直す -->
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-light.svg" alt="睡眠の草"></picture></p>
 
 <!-- mitana:start -->
 ### 🎬 今週観た作品（12/13（日）〜12/16（水））
