@@ -393,7 +393,7 @@ rect { stroke: rgba(255, 255, 255, 0.05); }
 <rect class="l2" x="716" y="46" width="10" height="10" rx="2" ry="2"><title>2026-12-13: 46件</title></rect>
 <rect class="l4" x="716" y="59" width="10" height="10" rx="2" ry="2"><title>2026-12-14: 98件</title></rect>
 <rect class="l3" x="716" y="72" width="10" height="10" rx="2" ry="2"><title>2026-12-15: 67件</title></rect>
-<rect class="l3" x="716" y="85" width="10" height="10" rx="2" ry="2"><title>2026-12-16: 60件</title></rect>
+<rect class="l3" x="716" y="85" width="10" height="10" rx="2" ry="2"><title>2026-12-16: 61件</title></rect>
 <text x="726" y="156" text-anchor="end">多</text>
 <rect class="l0" x="645" y="146" width="10" height="10" rx="2" ry="2"/>
 <rect class="l1" x="658" y="146" width="10" height="10" rx="2" ry="2"/>
