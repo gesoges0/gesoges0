@@ -1,4 +1,4 @@
-### Hi there 👋
+### 生活ログ
 
 <!-- 睡眠の草。scripts/sleep-grass.mjs が毎日作り直す -->
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-light.svg" alt="睡眠の草"></picture></p>
@@ -13,7 +13,7 @@
 <p><a href="https://gesoges0.github.io/gesoges0/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-sets-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-sets-light.svg" alt="部位ごとのセット数（過去1年）"></picture></a> <a href="https://gesoges0.github.io/gesoges0/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-volume-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/kintore-part-volume-light.svg" alt="部位ごとの総ボリューム（過去1年）"></picture></a></p>
 
 <!-- kintore-favorites:start -->
-### 🏋️ よくやる種目
+#### 🏋️ よくやる種目
 
 2025/08/19 からの記録で、合計レップ数の多い順（かっこ内はレップ数）
 
