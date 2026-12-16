@@ -1,0 +1,67 @@
+name: sleep.json を取得して睡眠の草を更新
+
+on:
+  schedule:
+    # 毎時 0 分は GitHub のスケジュール実行が混み、捨てられることがあるのでずらす
+    - cron: "36 2 * * *" # 毎日 11:36 JST（sleep-log の書き出しは 11:00 JST）
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fetch-sleep-json
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # サービスアカウントを使わない直接の Workload Identity 連携（鍵なし）
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.SLEEP_WORKLOAD_IDENTITY_PROVIDER }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+      - name: GCS から取得
+        env:
+          BUCKET: ${{ vars.SLEEP_PAGES_BUCKET }}
+        run: gcloud storage cp "gs://${BUCKET}/sleep.json" "${RUNNER_TEMP}/sleep.json"
+
+      # 公開リポジトリなので、起床日と睡眠時間（分）以外の項目が入っていたらコミットしない
+      - name: 形式を確かめる
+        run: |
+          jq -e '.version == 1 and (.days | type == "array") and (.days | all(keys == ["date", "minutesAsleep"]))' "${RUNNER_TEMP}/sleep.json" > /dev/null
+
+      # generatedAt だけが違うときは置き換えない（毎日コミットが増えないように）
+      - name: 中身が変わったときだけ置き換える
+        run: |
+          mkdir -p docs/data
+          if [ -f docs/data/sleep.json ] && cmp -s <(jq -S 'del(.generatedAt)' docs/data/sleep.json) <(jq -S 'del(.generatedAt)' "${RUNNER_TEMP}/sleep.json"); then
+            echo "変更なし"
+          else
+            cp "${RUNNER_TEMP}/sleep.json" docs/data/sleep.json
+          fi
+
+      # 草は期間が日付とともに進むので、データが変わらなくても毎日作り直す
+      - name: README の睡眠の草を作る
+        run: node scripts/sleep-grass.mjs
+
+      - name: コミットして push
+        run: |
+          if [ -z "$(git status --porcelain -- docs/data/sleep.json 'docs/sleep-grass-*.svg')" ]; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/sleep.json 'docs/sleep-grass-*.svg'
+          git commit -m "sleep.json と README の睡眠の草を更新"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

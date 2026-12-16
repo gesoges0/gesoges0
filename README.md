@@ -23,6 +23,9 @@
 | 脚 | Outer Thigh (1,135) | Hack Squat (1,026) | Incline Leg Press (638) |
 <!-- kintore-favorites:end -->
 
+<!-- 睡眠の草。scripts/sleep-grass.mjs が毎日作り直す -->
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-dark.svg"><img src="https://github.com/gesoges0/gesoges0/raw/main/docs/sleep-grass-light.svg" alt="睡眠の草"></picture></p>
+
 <!-- mitana:start -->
 ### 🎬 今週観た作品（12/13（日）〜12/16（水））
 

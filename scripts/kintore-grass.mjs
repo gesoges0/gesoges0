@@ -37,11 +37,27 @@ function levelOf(sets, cardio, [q1, q2, q3]) {
 }
 
 // 週は日曜はじまり。最後の列は endDate を含む週で、endDate より後の日は入れない。
-// 返り値は 53 列の配列で、各列は日曜から順の { date, sets, cardio, level }。
-export function grassCells(days, endDate) {
+// 返り値は 53 列の配列で、各列は日曜から順の日付（YYYY-MM-DD）。睡眠の草（sleep-grass.mjs）も使う。
+export function weekDates(endDate) {
   const endMs = toMs(endDate);
   const firstMs = endMs - new Date(endMs).getUTCDay() * DAY_MS - (WEEKS - 1) * 7 * DAY_MS;
-  const firstDate = toDate(firstMs);
+  const weeks = [];
+  for (let w = 0; w < WEEKS; w++) {
+    const week = [];
+    for (let d = 0; d < 7; d++) {
+      const ms = firstMs + (w * 7 + d) * DAY_MS;
+      if (ms > endMs) break;
+      week.push(toDate(ms));
+    }
+    weeks.push(week);
+  }
+  return weeks;
+}
+
+// 返り値は weekDates と同じ並びの { date, sets, cardio, level }。
+export function grassCells(days, endDate) {
+  const weeks = weekDates(endDate);
+  const firstDate = weeks[0][0];
 
   const byDate = new Map();
   for (const day of days) {
@@ -50,19 +66,12 @@ export function grassCells(days, endDate) {
   }
   const q = quartiles([...byDate.values()].filter((a) => a.sets > 0).map((a) => a.sets));
 
-  const weeks = [];
-  for (let w = 0; w < WEEKS; w++) {
-    const week = [];
-    for (let d = 0; d < 7; d++) {
-      const ms = firstMs + (w * 7 + d) * DAY_MS;
-      if (ms > endMs) break;
-      const date = toDate(ms);
+  return weeks.map((week) =>
+    week.map((date) => {
       const { sets, cardio } = byDate.get(date) ?? { sets: 0, cardio: false };
-      week.push({ date, sets, cardio, level: levelOf(sets, cardio, q) });
-    }
-    weeks.push(week);
-  }
-  return weeks;
+      return { date, sets, cardio, level: levelOf(sets, cardio, q) };
+    })
+  );
 }
 
 const CELL = 10;
@@ -76,20 +85,24 @@ const WIDTH = LEFT + WEEKS * STEP - (STEP - CELL);
 const HEIGHT = GRID_BOTTOM + 28;
 const MIN_LABEL_SPAN = 3; // 月の見出しは、その月の列（右端の月は残りの列）がこれに満たないと出さない（GitHub と同じく重なり・はみ出しを避ける）
 
-const STYLE = `
+const BASE_STYLE = `
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 12px; fill: #57606a; }
 .title { font-size: 14px; font-weight: 600; }
 .total { font-size: 14px; }
 rect { stroke: rgba(27, 31, 36, 0.06); stroke-width: 1px; }
-/* GitHub の草（緑）と見分けるため、赤の段階にする（dataviz の validate_palette.js --ordinal で検証済み） */
+`;
+
+const STYLE = BASE_STYLE + `/* GitHub の草（緑）と見分けるため、赤の段階にする（dataviz の validate_palette.js --ordinal で検証済み） */
 .l0 { fill: #ebedf0; } .l1 { fill: #f19e9b; } .l2 { fill: #e5605e; } .l3 { fill: #bf2e2d; } .l4 { fill: #7f1a1a; }
 `;
 
 // ダーク用は STYLE のあとに足して上書きする
-const DARK_STYLE = `
+const BASE_DARK_STYLE = `
 text { fill: #8b949e; }
 rect { stroke: rgba(255, 255, 255, 0.05); }
-.l0 { fill: #161b22; } .l1 { fill: #8a2323; } .l2 { fill: #c43a39; } .l3 { fill: #e8716f; } .l4 { fill: #f6b6b4; }
+`;
+
+const DARK_STYLE = BASE_DARK_STYLE + `.l0 { fill: #161b22; } .l1 { fill: #8a2323; } .l2 { fill: #c43a39; } .l3 { fill: #e8716f; } .l4 { fill: #f6b6b4; }
 `;
 
 export const THEMES = ['light', 'dark'];
@@ -111,13 +124,17 @@ function monthLabels(weeks) {
   return starts.filter((s, i) => (starts[i + 1]?.w ?? WEEKS) - s.w >= MIN_LABEL_SPAN);
 }
 
+// 草ごとに変えるのは、見出し・色・マスの説明だけ。色は .l0〜.l4 の fill を BASE_STYLE / BASE_DARK_STYLE のあとに足す
+export const KINTORE = { title: '筋トレの草', light: STYLE, dark: STYLE + DARK_STYLE, cellTitle };
+export const grassStyle = (palette) => ({ light: BASE_STYLE + palette.light, dark: BASE_STYLE + BASE_DARK_STYLE + palette.dark });
+
 // 同じ cells と endDate からは常に同じ文字列を返す（日時や乱数を使わない）
-export function renderGrassSvg(weeks, { endDate, theme = 'light' }) {
+export function renderGrassSvg(weeks, { endDate, theme = 'light', kind = KINTORE }) {
   const total = weeks.flat().filter((c) => c.level > 0).length;
   const out = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="筋トレの草（${endDate} までの過去1年で ${total} 日）">`,
-    `<style>${theme === 'dark' ? STYLE + DARK_STYLE : STYLE}</style>`,
-    `<text class="title" x="0" y="15">筋トレの草</text>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${kind.title}（${endDate} までの過去1年で ${total} 日）">`,
+    `<style>${theme === 'dark' ? kind.dark : kind.light}</style>`,
+    `<text class="title" x="0" y="15">${kind.title}</text>`,
     `<text class="total" x="${WIDTH}" y="15" text-anchor="end">過去1年で ${total} 日</text>`
   ];
   for (const { w, month } of monthLabels(weeks)) {
@@ -128,7 +145,7 @@ export function renderGrassSvg(weeks, { endDate, theme = 'light' }) {
   }
   weeks.forEach((week, w) => {
     week.forEach((cell, d) => {
-      out.push(`<rect class="l${cell.level}" x="${LEFT + w * STEP}" y="${GRID_TOP + d * STEP}" width="${CELL}" height="${CELL}" rx="2" ry="2"><title>${cellTitle(cell)}</title></rect>`);
+      out.push(`<rect class="l${cell.level}" x="${LEFT + w * STEP}" y="${GRID_TOP + d * STEP}" width="${CELL}" height="${CELL}" rx="2" ry="2"><title>${kind.cellTitle(cell)}</title></rect>`);
     });
   });
   const legendY = GRID_BOTTOM + 12;
