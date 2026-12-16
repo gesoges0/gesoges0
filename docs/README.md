@@ -70,3 +70,13 @@ node --test tests/*.test.js
 ## キャッシュ
 
 GitHub Pages は `max-age=600` で配信するので、`index.html` は `style.css` と `graphs.js` を中身のハッシュ付き（`?v=`）で読む。`docs/style.css` か `docs/graphs.js` を変えたら `node scripts/stamp-assets.mjs` を実行する（CI が `--check` でずれを見つける）。
+
+## README の睡眠の草
+
+プロフィールの README で、筋トレの記録と MITANA のあいだに `docs/sleep-grass-light.svg` / `docs/sleep-grass-dark.svg` を貼っています。筋トレの草と同じ形（日曜はじまりの 53 週）で、眠った日を青で塗った画像です。`scripts/sleep-grass.mjs` が `docs/data/sleep.json` から作ります。週の並べ方と描き方は `scripts/kintore-grass.mjs` と同じものを使います。
+
+- 色の濃さは睡眠時間の固定のしきい値で 4 段階です（5 時間未満・6 時間未満・7 時間未満・7 時間以上）。記録のない日は塗りません
+- `docs/data/sleep.json` は起床日と睡眠時間（分）だけを持ちます。このリポジトリは公開なので、就寝と起床の時刻は入れません。形は `{"version": 1, "generatedAt": "...", "days": [{"date": "2026-10-28", "minutesAsleep": 345}]}` です
+- 毎日 11:00 JST に sleep-log の Cloud Run Job が `sleep.json` を GCS に書き出し、11:36 JST に `.github/workflows/sleep-fetch.yml` が取得してコミットします。GCP への認証は Workload Identity 連携（鍵なし）で、GCP 側の条件はこの workflow のパスと main ブランチに固定しています
+- 取得した JSON に `date` と `minutesAsleep` 以外の項目があれば、コミットせずに失敗します
+- 手元では `node scripts/sleep-grass.mjs [--end YYYY-MM-DD]`（省略時は日本時間の今日）で作れます
