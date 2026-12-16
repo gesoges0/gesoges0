@@ -73,7 +73,7 @@ GitHub Pages は `max-age=600` で配信するので、`index.html` は `style.c
 
 ## README の睡眠の草
 
-プロフィールの README で、筋トレの記録と MITANA のあいだに `docs/sleep-grass-light.svg` / `docs/sleep-grass-dark.svg` を貼っています。筋トレの草と同じ形（日曜はじまりの 53 週）で、眠った日を青で塗った画像です。`scripts/sleep-grass.mjs` が `docs/data/sleep.json` から作ります。週の並べ方と描き方は `scripts/kintore-grass.mjs` と同じものを使います。
+プロフィールの README で、筋トレの記録より上（いちばん上）に `docs/sleep-grass-light.svg` / `docs/sleep-grass-dark.svg` を貼っています。筋トレの草と同じ形（日曜はじまりの 53 週）で、眠った日を青で塗った画像です。`scripts/sleep-grass.mjs` が `docs/data/sleep.json` から作ります。週の並べ方と描き方は `scripts/kintore-grass.mjs` と同じものを使います。
 
 - 色の濃さは睡眠時間の固定のしきい値で 4 段階です（5 時間未満・6 時間未満・7 時間未満・7 時間以上）。記録のない日は塗りません
 - `docs/data/sleep.json` は起床日と睡眠時間（分）だけを持ちます。このリポジトリは公開なので、就寝と起床の時刻は入れません。形は `{"version": 1, "generatedAt": "...", "days": [{"date": "2026-10-28", "minutesAsleep": 345}]}` です
