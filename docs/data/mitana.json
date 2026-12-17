@@ -1,7 +1,83 @@
 {
   "version": 1,
-  "exported_at": "2026-12-14T20:00:25.930750+00:00",
+  "exported_at": "2026-12-16T20:00:38.638148+00:00",
   "items": [
+    {
+      "title": "カラシニコフ銃１億丁　史上最悪の殺人兵器",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-17",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2024138053SA000/",
+      "created_at": "2026-12-14T18:13:44.451973+00:00"
+    },
+    {
+      "title": "毛沢東　革命と独裁",
+      "series": "映像の世紀バタフライエフェクト",
+      "genre": "documentary",
+      "genre_label": "ドキュメンタリー",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-17",
+          "service": "nhk_on_demand",
+          "service_name": "NHKオンデマンド"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.nhk-ondemand.jp/goods/G2024142692SA000/",
+      "created_at": "2026-12-14T18:14:35.974874+00:00"
+    },
+    {
+      "title": "サユリ",
+      "series": "",
+      "genre": "movie",
+      "genre_label": "映画",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-17",
+          "service": "prime_video",
+          "service_name": "Prime Video"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": null,
+      "url": "https://www.amazon.co.jp/gp/video/detail/B0F5BWYD57?ref_=atv_dp_share_cu_r",
+      "created_at": "2026-12-16T15:13:31.161608+00:00"
+    },
+    {
+      "title": "ほんとうにあった怖い話「母の声」",
+      "series": "ほんとうにあった怖い話",
+      "genre": "movie",
+      "genre_label": "映画",
+      "status": "watched",
+      "viewings": [
+        {
+          "watched_on": "2026-12-17",
+          "service": "prime_video",
+          "service_name": "Prime Video"
+        }
+      ],
+      "planned_service": null,
+      "planned_service_name": null,
+      "rating": 2,
+      "url": "https://www.amazon.co.jp/gp/video/detail/B08LM7PSFD?ref_=atv_dp_share_cu_r",
+      "created_at": "2026-12-16T15:12:59.543556+00:00"
+    },
     {
       "title": "長崎　８月のバスターミナルで",
       "series": "ドキュメント７２時間",
@@ -250,7 +326,7 @@
       "created_at": "2026-12-13T17:55:52.056944+00:00"
     },
     {
-      "title": "毛沢東　革命と独裁",
+      "title": "ベトナム　勝利の代償",
       "series": "映像の世紀バタフライエフェクト",
       "genre": "documentary",
       "genre_label": "ドキュメンタリー",
@@ -259,8 +335,8 @@
       "planned_service": null,
       "planned_service_name": null,
       "rating": null,
-      "url": "https://www.nhk-ondemand.jp/goods/G2024142692SA000/",
-      "created_at": "2026-12-14T18:14:35.974874+00:00"
+      "url": "https://www.nhk-ondemand.jp/goods/G2024143525SA000/",
+      "created_at": "2026-12-16T16:42:16.417237+00:00"
     },
     {
       "title": "映像プロパガンダ戦　嘘（うそ）と嘘（うそ）の激突",
@@ -300,19 +376,6 @@
       "rating": null,
       "url": "https://www.nhk-ondemand.jp/goods/G2024136896SA000/",
       "created_at": "2026-12-14T18:14:12.542398+00:00"
-    },
-    {
-      "title": "カラシニコフ銃１億丁　史上最悪の殺人兵器",
-      "series": "映像の世紀バタフライエフェクト",
-      "genre": "documentary",
-      "genre_label": "ドキュメンタリー",
-      "status": "want",
-      "viewings": [],
-      "planned_service": null,
-      "planned_service_name": null,
-      "rating": null,
-      "url": "https://www.nhk-ondemand.jp/goods/G2024138053SA000/",
-      "created_at": "2026-12-14T18:13:44.451973+00:00"
     },
     {
       "title": "アインシュタイン　科学者たちの罪と勇気",

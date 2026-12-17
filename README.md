@@ -30,10 +30,14 @@
 <!-- kintore-favorites:end -->
 
 <!-- mitana:start -->
-### 🎬 今週観た作品（12/13（日）〜12/16（水））
+### 🎬 今週観た作品（12/13（日）〜12/17（木））
 
 | 観た日 | タイトル | シリーズ | ジャンル | サービス | 評価 |
 | --- | --- | --- | --- | --- | --- |
+| 12/17（木） | [カラシニコフ銃１億丁　史上最悪の殺人兵器](https://www.nhk-ondemand.jp/goods/G2024138053SA000/) | 映像の世紀バタフライエフェクト | ドキュメンタリー | NHKオンデマンド |  |
+| 12/17（木） | [サユリ](https://www.amazon.co.jp/gp/video/detail/B0F5BWYD57?ref_=atv_dp_share_cu_r) |  | 映画 | Prime Video |  |
+| 12/17（木） | [ほんとうにあった怖い話「母の声」](https://www.amazon.co.jp/gp/video/detail/B08LM7PSFD?ref_=atv_dp_share_cu_r) | ほんとうにあった怖い話 | 映画 | Prime Video | ★★ |
+| 12/17（木） | [毛沢東　革命と独裁](https://www.nhk-ondemand.jp/goods/G2024142692SA000/) | 映像の世紀バタフライエフェクト | ドキュメンタリー | NHKオンデマンド |  |
 | 12/15（火） | [長崎　８月のバスターミナルで](https://www.nhk-ondemand.jp/goods/G2025150187SA000/?spg=P201200092800000) | ドキュメント７２時間 | ドキュメンタリー | NHKオンデマンド | ★★ |
 | 12/14（月） | [110. ロシア革命　世界を覆ったユートピア幻想](https://www.nhk-ondemand.jp/goods/G2025150894SA000/) | 映像の世紀バタフライエフェクト | ドキュメンタリー | NHKオンデマンド | ★★★★★ |
 | 12/14（月） | [115. 人間国宝　女形に生きた男たち](https://www.nhk-ondemand.jp/goods/G2026154387SA000/) | 映像の世紀バタフライエフェクト | ドキュメンタリー | NHKオンデマンド | ★★★ |
@@ -48,5 +52,5 @@
 | 12/14（月） | [東京・多摩ニュータウン　移ろいゆく団地で](https://www.nhk-ondemand.jp/goods/G2026162132SA000/?spg=P201200092800000) | ドキュメント７２時間 | ドキュメンタリー | NHKオンデマンド | ★★★★ |
 | 12/14（月） | [名古屋　オールナイト喫茶　今夜は語り明かそう](https://www.nhk-ondemand.jp/goods/G2026158702SA000/?spg=P201200092800000) | ドキュメント７２時間 | ドキュメンタリー | NHKオンデマンド | ★★ |
 
-[これまでに観た作品すべて（13 件）](https://github.com/gesoges0/gesoges0/blob/main/archive/mitana.md)
+[これまでに観た作品すべて（17 件）](https://github.com/gesoges0/gesoges0/blob/main/archive/mitana.md)
 <!-- mitana:end -->
