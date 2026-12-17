@@ -22,9 +22,9 @@
 
 | 部位 | 1位 | 2位 | 3位 |
 | --- | --- | --- | --- |
-| 胸 | Smith Incline Bench Press (4,246) | Bench Press (3,988) | Iso-Lateral Incline Chest Press (2,342) |
-| 背中 | Lat Pulldown（MAG Grip） (4,997) | Barbell Bent Over Row (2,930) | Pulley Rowing (2,587) |
-| 肩 | Rear Deltoid (2,550) | Machine Side Raise (1,398) | Machine Lateral Raise (1,213) |
+| 胸 | Smith Incline Bench Press (4,246) | Bench Press (4,037) | Iso-Lateral Incline Chest Press (2,373) |
+| 背中 | Lat Pulldown（MAG Grip） (4,997) | Barbell Bent Over Row (2,930) | Pulley Row (2,587) |
+| 肩 | Rear Deltoid (2,550) | Machine Side Raise (1,448) | Machine Lateral Raise (1,213) |
 | 腕 | EZ Bar Lying Extension (3,517) | Dumbbell Incline Curl (1,105) | Cable Pushdown (660) |
 | 脚 | Outer Thigh (1,135) | Hack Squat (1,026) | Incline Leg Press (638) |
 <!-- kintore-favorites:end -->
