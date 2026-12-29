@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="354" height="224" viewBox="0 0 354 224" role="img" aria-label="部位ごとの総ボリューム（過去1年）の横棒グラフ。2025/12/29〜2026/12/28 の合計（kg）">
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="224" viewBox="0 0 354 224" role="img" aria-label="部位ごとの総ボリューム（過去1年）の横棒グラフ。2025/12/30〜2026/12/29 の合計（kg）">
 <style>
 text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 12px; fill: #57606a; }
 .title { font-size: 14px; font-weight: 600; }
@@ -12,26 +12,26 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino San
 .p4 { fill: #890294; } .p5 { fill: #5ebc36; } .p6 { fill: #fe7bb5; } .p7 { fill: #e34948; } .po { fill: #9aa0ab; }
 </style>
 <text class="title" x="0" y="15">部位ごとの総ボリューム（過去1年）</text>
-<text class="sub" x="0" y="33">2025/12/29〜2026/12/28 の合計（kg）</text>
+<text class="sub" x="0" y="33">2025/12/30〜2026/12/29 の合計（kg）</text>
 <text x="0" y="64">背中</text>
-<path class="s" d="M56,54H226Q230,54 230,58V64Q230,68 226,68H56Z"><title>背中: 558,242 kg</title></path>
-<text class="value" x="334" y="65" text-anchor="end">558,242 kg</text>
+<path class="s" d="M56,54H226Q230,54 230,58V64Q230,68 226,68H56Z"><title>背中: 557,942 kg</title></path>
+<text class="value" x="334" y="65" text-anchor="end">557,942 kg</text>
 <text x="0" y="88">胸</text>
-<path class="s" d="M56,78H223.1Q227.1,78 227.1,82V88Q227.1,92 223.1,92H56Z"><title>胸: 548,850 kg</title></path>
-<text class="value" x="334" y="89" text-anchor="end">548,850 kg</text>
+<path class="s" d="M56,78H223.1Q227.1,78 227.1,82V88Q227.1,92 223.1,92H56Z"><title>胸: 548,750 kg</title></path>
+<text class="value" x="334" y="89" text-anchor="end">548,750 kg</text>
 <text x="0" y="112">脚</text>
-<path class="s" d="M56,102H158.8Q162.8,102 162.8,106V112Q162.8,116 158.8,116H56Z"><title>脚: 342,656 kg</title></path>
+<path class="s" d="M56,102H158.9Q162.9,102 162.9,106V112Q162.9,116 158.9,116H56Z"><title>脚: 342,656 kg</title></path>
 <text class="value" x="334" y="113" text-anchor="end">342,656 kg</text>
 <text x="0" y="136">肩</text>
 <path class="s" d="M56,126H122.2Q126.2,126 126.2,130V136Q126.2,140 122.2,140H56Z"><title>肩: 225,157 kg</title></path>
 <text class="value" x="334" y="137" text-anchor="end">225,157 kg</text>
 <text x="0" y="160">三頭</text>
-<path class="s" d="M56,150H80Q84,150 84,154V160Q84,164 80,164H56Z"><title>三頭: 89,725 kg</title></path>
-<text class="value" x="334" y="161" text-anchor="end">89,725 kg</text>
+<path class="s" d="M56,150H79.1Q83.1,150 83.1,154V160Q83.1,164 79.1,164H56Z"><title>三頭: 86,875 kg</title></path>
+<text class="value" x="334" y="161" text-anchor="end">86,875 kg</text>
 <text x="0" y="184">腹</text>
 <path class="s" d="M56,174H77.2Q81.2,174 81.2,178V184Q81.2,188 77.2,188H56Z"><title>腹: 80,730 kg</title></path>
 <text class="value" x="334" y="185" text-anchor="end">80,730 kg</text>
 <text x="0" y="208">二頭</text>
-<path class="s" d="M56,198H59Q62,198 62,200.97781502958927V209.02218497041073Q62,212 59,212H56Z"><title>二頭: 19,107 kg</title></path>
+<path class="s" d="M56,198H59Q62,198 62,200.97941616954282V209.02058383045718Q62,212 59,212H56Z"><title>二頭: 19,107 kg</title></path>
 <text class="value" x="334" y="209" text-anchor="end">19,107 kg</text>
 </svg>
